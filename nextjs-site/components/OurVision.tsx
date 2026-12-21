@@ -12,22 +12,22 @@ const VISION_ITEMS = [
   "24/7 reliability our clients can build on",
 ];
 
-const CHINESE_VISION_ITEMS = [
-  "让安全成为每一条软件交付流水线的默认标准",
-  "推动印度成为专业 DevSecOps 服务的重要力量",
-  "为各种规模的企业提供符合财富 100 强生态系统标准的服务",
-  "推动团队持续学习并取得专业认证",
-  "持续拓展美国、阿联酋和英国市场",
-  "提供客户值得信赖的全天候可靠服务",
+const ARABIC_VISION_ITEMS = [
+  "جعل الأمان ركيزة افتراضية في كل خط تسليم برمجيات",
+  "ترسيخ مكانة الهند كمركز رائد لخدمات DevSecOps المتخصصة",
+  "توفير معايير منظومة شركات Fortune 100 للشركات بمختلف أحجامها",
+  "التعلم المستمر والحصول على الشهادات المهنية عبر كامل الفريق",
+  "التوسع في أسواق الولايات المتحدة والإمارات والمملكة المتحدة",
+  "موثوقية على مدار الساعة يمكن لعملائنا البناء عليها",
 ];
 
 export default function OurVision({
   locale = "en",
 }: {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
-  const isChinese = locale === "zh-CN";
-  const items = isChinese ? CHINESE_VISION_ITEMS : VISION_ITEMS;
+  const isArabic = locale === "ar";
+  const items = isArabic ? ARABIC_VISION_ITEMS : VISION_ITEMS;
 
   return (
     <section className="bg-brand-green py-20">
@@ -38,7 +38,7 @@ export default function OurVision({
             className="mb-16"
             segments={[
               {
-                text: isChinese ? "我们的愿景" : "OUR VISION",
+                text: isArabic ? "رؤيتنا" : "OUR VISION",
                 color: "black",
               },
             ]}
@@ -61,7 +61,7 @@ export default function OurVision({
         <ScrollFadeIn className="mx-auto mt-16 flex h-28 w-28 items-center justify-center rounded-2xl bg-white p-5 shadow-lg">
           <Image
             src="/logo.png"
-            alt={isChinese ? "T-Mat Global 标志" : "T-Mat Global logo"}
+            alt={isArabic ? "شعار T-Mat Global" : "T-Mat Global logo"}
             width={72}
             height={72}
           />

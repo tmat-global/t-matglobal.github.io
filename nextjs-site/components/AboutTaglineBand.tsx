@@ -4,9 +4,9 @@ import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
 export default function AboutTaglineBand({
   locale = "en",
 }: {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
-  const isChinese = locale === "zh-CN";
+  const isArabic = locale === "ar";
 
   return (
     <section className="relative bg-brand-green pb-16 pt-20">
@@ -22,7 +22,7 @@ export default function AboutTaglineBand({
 
       <ScrollFadeIn className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
         <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-brand-black sm:text-4xl">
-          {isChinese ? "安全融入每一个环节。" : "Security Built Into Everything."}
+          {isArabic ? "أمان مدمج في كل تفصيل." : "Security Built Into Everything."}
         </h2>
       </ScrollFadeIn>
     </section>

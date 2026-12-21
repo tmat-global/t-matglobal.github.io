@@ -7,36 +7,36 @@ import { usePathname } from "next/navigation";
 import { Calendar, Menu, X, Phone } from "lucide-react";
 
 type HeaderProps = {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 };
 
 export default function Header({ locale = "en" }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname() || "/";
 
-  const isChinese = locale === "zh-CN";
-  const prefix = isChinese ? "/zh-cn" : "";
+  const isArabic = locale === "ar";
+  const prefix = isArabic ? "/ar" : "";
 
   const navLinks = [
-    { href: "/", label: isChinese ? "首页" : "Home" },
-    { href: "/services", label: isChinese ? "服务" : "Services" },
-    { href: "/our-work", label: isChinese ? "项目案例" : "Our Work" },
+    { href: "/", label: isArabic ? "الرئيسية" : "Home" },
+    { href: "/services", label: isArabic ? "الخدمات" : "Services" },
+    { href: "/our-work", label: isArabic ? "أعمالنا" : "Our Work" },
     { href: "/vaultrak", label: "VaultRak" },
-    { href: "/blog", label: isChinese ? "博客" : "Blog" },
-    { href: "/about", label: isChinese ? "关于我们" : "About Us" },
-    { href: "/contact", label: isChinese ? "联系我们" : "Contact Us" },
+    { href: "/blog", label: isArabic ? "المدونة" : "Blog" },
+    { href: "/about", label: isArabic ? "من نحن" : "About Us" },
+    { href: "/contact", label: isArabic ? "تواصل معنا" : "Contact Us" },
   ];
 
   const localizedHref = (href: string) =>
     `${prefix}${href === "/" ? "/" : href}`;
 
-  const currentPath = isChinese
-    ? (pathname === "/zh-cn" || pathname === "/zh-cn/" ? "/" : pathname.slice(6))
+  const currentPath = isArabic
+    ? (pathname === "/ar" || pathname === "/ar/" ? "/" : pathname.slice(3))
     : pathname;
-  const languageHref = isChinese
+  const languageHref = isArabic
     ? currentPath
-    : currentPath === "/" ? "/zh-cn/" : currentPath.startsWith("/blog/") ? "/zh-cn/blog/" : `/zh-cn${currentPath}`;
-  const languageLabel = isChinese ? "English" : "中文";
+    : currentPath === "/" ? "/ar/" : currentPath.startsWith("/blog/") ? "/ar/blog/" : `/ar${currentPath}`;
+  const languageLabel = isArabic ? "English" : "العربية";
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white shadow-sm">
@@ -72,7 +72,7 @@ export default function Header({ locale = "en" }: HeaderProps) {
             className="inline-flex items-center gap-2 rounded-full border border-brand-accent px-4 py-2 font-heading text-sm font-semibold text-brand-accent transition-colors hover:bg-brand-accent hover:text-white"
           >
             <Phone size={16} />
-            {isChinese ? "致电我们" : "Call Us"}
+            {isArabic ? "اتصل بنا" : "Call Us"}
           </a>
 
           <Link
@@ -80,12 +80,12 @@ export default function Header({ locale = "en" }: HeaderProps) {
             className="inline-flex items-center gap-2 rounded-full bg-brand-accent px-4 py-2 font-heading text-sm font-semibold text-white transition-colors hover:opacity-90"
           >
             <Calendar size={16} />
-            {isChinese ? "预约演示" : "Schedule a Demo"}
+            {isArabic ? "احجز عرضاً" : "Schedule a Demo"}
           </Link>
 
           <Link
             href={languageHref}
-            hrefLang={isChinese ? "en" : "zh-CN"}
+            hrefLang={isArabic ? "en" : "ar"}
             className="rounded-full border border-gray-300 px-3 py-2 text-sm font-semibold text-brand-black transition-colors hover:border-brand-accent hover:text-brand-accent"
           >
             {languageLabel}
@@ -95,7 +95,7 @@ export default function Header({ locale = "en" }: HeaderProps) {
         <div className="flex items-center gap-3 lg:hidden">
           <Link
             href={languageHref}
-            hrefLang={isChinese ? "en" : "zh-CN"}
+            hrefLang={isArabic ? "en" : "ar"}
             className="text-sm font-semibold text-brand-accent"
           >
             {languageLabel}
@@ -103,7 +103,7 @@ export default function Header({ locale = "en" }: HeaderProps) {
 
           <a
             href="tel:+919356307015"
-            aria-label={isChinese ? "致电我们" : "Call us"}
+            aria-label={isArabic ? "اتصل بنا" : "Call us"}
             className="text-brand-black"
           >
             <Phone size={21} />
@@ -140,7 +140,7 @@ export default function Header({ locale = "en" }: HeaderProps) {
               className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-accent px-4 py-3 font-heading text-sm font-semibold text-white"
             >
               <Calendar size={16} />
-              {isChinese ? "预约演示" : "Schedule a Demo"}
+              {isArabic ? "احجز عرضاً" : "Schedule a Demo"}
             </Link>
           </div>
         </nav>

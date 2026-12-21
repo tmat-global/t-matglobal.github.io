@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 
-const TITLE = "预约产品演示";
+const TITLE = "احجز عرضاً توضيحياً";
 const DESCRIPTION =
-  "预约与 T-Mat Global 的会议，了解我们如何将安全防护融入您的 CI/CD 流水线、云环境和软件交付流程。";
+  "احجز اجتماعاً مع T-Mat Global لتتعرف على كيفية دمج الحماية الأمنية في خطوط أنابيب CI/CD وبيئات السحابة ومسار تسليم البرمجيات لديك.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.t-matglobal.com/zh-cn/schedule-demo/",
+    canonical: "https://www.t-matglobal.com/ar/schedule-demo/",
     languages: {
       en: "https://www.t-matglobal.com/schedule-demo/",
-      "zh-CN": "https://www.t-matglobal.com/zh-cn/schedule-demo/",
+      ar: "https://www.t-matglobal.com/ar/schedule-demo/",
     },
   },
 };
@@ -22,14 +22,14 @@ export default function ScheduleDemoPage() {
   return (
     <>
       <PageHero
-        firstWord="预约"
-        restOfTitle="产品演示"
+        firstWord="احجز"
+        restOfTitle="عرضاً توضيحياً"
         bgVariant="team"
       />
 
       <section className="bg-white py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <CalendlyEmbed height={800} locale="zh-CN" />
+          <CalendlyEmbed height={800} locale="ar" />
         </div>
       </section>
     </>

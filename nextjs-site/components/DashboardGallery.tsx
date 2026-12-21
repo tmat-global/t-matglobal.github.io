@@ -10,9 +10,9 @@ import { projects } from "@/data/projects";
 export default function DashboardGallery({
   locale = "en",
 }: {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
-  const isChinese = locale === "zh-CN";
+  const isArabic = locale === "ar";
   const [index, setIndex] = useState(0);
   const project = projects[index];
 
@@ -29,15 +29,15 @@ export default function DashboardGallery({
             align="center"
             className="mb-16"
             segments={
-              isChinese
+              isArabic
                 ? [
-                    { text: "多样化仪表板", color: "black" },
-                    { text: "与交付流水线", color: "green" },
-                  ]
+                  { text: "لوحات تحكم متنوعة", color: "black" },
+                  { text: "وخطوط تسليم", color: "green" },
+                ]
                 : [
-                    { text: "DIFFERENT DASHBOARDS", color: "black" },
-                    { text: "& PIPELINES", color: "green" },
-                  ]
+                  { text: "DIFFERENT DASHBOARDS", color: "black" },
+                  { text: "& PIPELINES", color: "green" },
+                ]
             }
           />
         </ScrollFadeIn>
@@ -46,18 +46,18 @@ export default function DashboardGallery({
           <button
             type="button"
             onClick={prev}
-            aria-label={isChinese ? "上一张截图" : "Previous screenshot"}
-            className="absolute left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-left-6"
+            aria-label={isArabic ? "اللقطة السابقة" : "Previous screenshot"}
+            className="absolute start-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-start-6"
           >
-            <ChevronLeft className="h-6 w-6" />
+            <ChevronLeft className="h-6 w-6 rtl:rotate-180" />
           </button>
           <button
             type="button"
             onClick={next}
-            aria-label={isChinese ? "下一张截图" : "Next screenshot"}
-            className="absolute right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-right-6"
+            aria-label={isArabic ? "اللقطة التالية" : "Next screenshot"}
+            className="absolute end-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-end-6"
           >
-            <ChevronRight className="h-6 w-6" />
+            <ChevronRight className="h-6 w-6 rtl:rotate-180" />
           </button>
 
           <div className="overflow-hidden rounded-lg bg-white shadow-xl">
@@ -65,14 +65,14 @@ export default function DashboardGallery({
               <span className="h-3 w-3 rounded-full bg-red-500" />
               <span className="h-3 w-3 rounded-full bg-yellow-400" />
               <span className="h-3 w-3 rounded-full bg-green-500" />
-              <div className="ml-3 h-5 flex-1 rounded bg-white/10" />
+              <div className="ms-3 h-5 flex-1 rounded bg-white/10" />
             </div>
             <div className="relative aspect-[16/10] w-full">
               <Image
                 src={project.image}
                 alt={
-                  isChinese
-                    ? `${project.name} 平台的仪表板与交付流水线界面`
+                  isArabic
+                    ? `عرض لوحة التحكم وخط التسليم لمنصة ${project.name}`
                     : `Dashboard and pipeline view from the ${project.name} platform`
                 }
                 fill
@@ -94,12 +94,11 @@ export default function DashboardGallery({
               type="button"
               onClick={() => setIndex(dotIndex)}
               aria-label={
-                isChinese ? `显示 ${item.name}` : `Show ${item.name}`
+                isArabic ? `عرض ${item.name}` : `Show ${item.name}`
               }
               aria-current={dotIndex === index ? "true" : undefined}
-              className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                dotIndex === index ? "bg-brand-green" : "bg-brand-black/20"
-              }`}
+              className={`h-2.5 w-2.5 rounded-full transition-colors ${dotIndex === index ? "bg-brand-green" : "bg-brand-black/20"
+                }`}
             />
           ))}
         </div>

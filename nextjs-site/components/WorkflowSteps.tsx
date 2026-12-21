@@ -25,19 +25,19 @@ const STEPS = [
 export default function WorkflowSteps({
   locale = "en",
 }: {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
-  const isChinese = locale === "zh-CN";
+  const isArabic = locale === "ar";
 
   const stepLabels: Record<string, string> = {
-    Assess: "评估",
-    Plan: "规划",
-    Design: "设计",
-    Implement: "实施",
-    Test: "测试",
-    Analyze: "分析",
-    Harden: "安全加固",
-    Operate: "运维",
+    Assess: "التقييم",
+    Plan: "التخطيط",
+    Design: "التصميم",
+    Implement: "التنفيذ",
+    Test: "الاختبار",
+    Analyze: "التحليل",
+    Harden: "التحصين",
+    Operate: "التشغيل",
   };
   return (
     <section className="bg-white py-20">
@@ -47,10 +47,10 @@ export default function WorkflowSteps({
             align="center"
             className="mb-20"
             segments={
-              isChinese
+              isArabic
                 ? [
-                    { text: "我们的", color: "black" },
-                    { text: "工作流程", color: "green" },
+                    { text: "كيف تسير", color: "black" },
+                    { text: "منهجية عملنا", color: "green" },
                   ]
                 : [
                     { text: "HOW DOES OUR", color: "black" },
@@ -91,10 +91,10 @@ export default function WorkflowSteps({
                     <step.Icon className="h-6 w-6 text-brand-black" strokeWidth={2} />
                   </div>
                   <p className="mt-3 font-heading text-xs font-bold uppercase tracking-wide text-brand-accent">
-                    {isChinese ? "阶段" : "Stage"} {step.number}
+                    {isArabic ? "المرحلة" : "Stage"} {step.number}
                   </p>
                   <p className="mt-1 font-heading text-sm font-bold uppercase tracking-wide text-brand-black">
-                    {isChinese ? stepLabels[step.label] : step.label}
+                    {isArabic ? stepLabels[step.label] : step.label}
                   </p>
                 </div>
 

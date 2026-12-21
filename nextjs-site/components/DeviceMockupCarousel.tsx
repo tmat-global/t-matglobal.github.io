@@ -10,9 +10,9 @@ import { projects } from "@/data/projects";
 export default function DeviceMockupCarousel({
   locale = "en",
 }: {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
-  const isChinese = locale === "zh-CN";
+  const isArabic = locale === "ar";
   const [index, setIndex] = useState(0);
   const project = projects[index];
 
@@ -29,10 +29,10 @@ export default function DeviceMockupCarousel({
             align="center"
             className="mb-4"
             segments={
-              isChinese
+              isArabic
                 ? [
-                    { text: "适配各种设备", color: "black" },
-                    { text: "的 DevSecOps", color: "green" },
+                    { text: "أمان DevSecOps متجاوب", color: "black" },
+                    { text: "مع جميع الأجهزة", color: "green" },
                   ]
                 : [
                     { text: "RESPONSIVE DEVSECOPS", color: "black" },
@@ -41,8 +41,8 @@ export default function DeviceMockupCarousel({
             }
           />
           <p className="mx-auto max-w-2xl text-center font-body text-base text-brand-black/70">
-            {isChinese
-              ? "无论客户团队使用笔记本电脑、平板电脑还是手机，我们所保护和运维的平台都能保持一致的体验与性能。"
+            {isArabic
+              ? "تعمل المنصات التي نؤمّنها ونديرها بنفس الكفاءة والوضوح سواء استخدم فريق العميل حاسوباً محمولاً أو جهازاً لوحياً أو هاتفاً ذكياً."
               : "The platforms we secure and operate look and perform the same whether a client's team is on a laptop, a tablet, or a phone."}
           </p>
         </ScrollFadeIn>
@@ -54,18 +54,18 @@ export default function DeviceMockupCarousel({
           <button
             type="button"
             onClick={prev}
-            aria-label={isChinese ? "上一个项目" : "Previous project"}
-            className="absolute left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-black text-white shadow-lg transition-transform hover:scale-105 sm:-left-6"
+            aria-label={isArabic ? "المشروع السابق" : "Previous project"}
+            className="absolute start-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-black text-white shadow-lg transition-transform hover:scale-105 sm:-start-6"
           >
-            <ChevronLeft className="h-6 w-6" />
+            <ChevronLeft className="h-6 w-6 rtl:rotate-180" />
           </button>
           <button
             type="button"
             onClick={next}
-            aria-label={isChinese ? "下一个项目" : "Next project"}
-            className="absolute right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-green text-brand-black shadow-lg transition-transform hover:scale-105 sm:-right-6"
+            aria-label={isArabic ? "المشروع التالي" : "Next project"}
+            className="absolute end-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-green text-brand-black shadow-lg transition-transform hover:scale-105 sm:-end-6"
           >
-            <ChevronRight className="h-6 w-6" />
+            <ChevronRight className="h-6 w-6 rtl:rotate-180" />
           </button>
 
           <div className="relative mx-auto w-[85%]">
@@ -74,8 +74,8 @@ export default function DeviceMockupCarousel({
                 <Image
                   src={project.image}
                   alt={
-                    isChinese
-                      ? `${project.name} 平台的笔记本电脑仪表板截图`
+                    isArabic
+                      ? `لقطة شاشة للوحة تحكم منصة ${project.name} على حاسوب محمول`
                       : `Dashboard screenshot of the ${project.name} platform on a laptop`
                   }
                   fill
@@ -124,7 +124,7 @@ export default function DeviceMockupCarousel({
               type="button"
               onClick={() => setIndex(dotIndex)}
               aria-label={
-                isChinese ? `显示 ${item.name}` : `Show ${item.name}`
+                isArabic ? `عرض ${item.name}` : `Show ${item.name}`
               }
               aria-current={dotIndex === index ? "true" : undefined}
               className={`h-2.5 w-2.5 rounded-full transition-colors ${

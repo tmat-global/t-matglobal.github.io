@@ -9,9 +9,9 @@ const CONTACT_EMAIL = "info@t-matglobal.com";
 export default function ContactForm({
   locale = "en",
 }: {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
-  const isChinese = locale === "zh-CN";
+  const isArabic = locale === "ar";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -24,8 +24,8 @@ export default function ContactForm({
     setErrorMessage("");
 
     try {
-      const subject = isChinese
-        ? `网站咨询：${name}`
+      const subject = isArabic
+        ? `استفسار من الموقع الإلكتروني: ${name}`
         : `Website inquiry from ${name}`;
       const body = `${message}\n\n— ${name} (${email})`;
       const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
@@ -41,7 +41,7 @@ export default function ContactForm({
     } catch {
       setStatus("error");
       setErrorMessage(
-        isChinese ? "发生错误，请重试。" : "Something went wrong. Please try again.",
+        isArabic ? "حدث خطأ ما. يرجى المحاولة مرة أخرى." : "Something went wrong. Please try again.",
       );
     }
   };
@@ -50,16 +50,16 @@ export default function ContactForm({
     return (
       <div className="rounded-lg border-2 border-brand-green bg-white p-8 text-center">
         <p className="font-heading text-lg font-bold uppercase text-brand-accent">
-          {isChinese ? "即将完成" : "Almost There"}
+          {isArabic ? "خطوة أخيرة" : "Almost There"}
         </p>
         <p className="mt-2 font-body text-brand-black/70">
-          {isChinese
-            ? "您的电子邮件应用应该已打开，并自动填写了您的消息。请点击发送。如果没有打开，请直接发送邮件至"
+          {isArabic
+            ? "من المفترض أن يكون تطبيق البريد الإلكتروني قد فُتح مع تعبئة رسالتك تلقائياً — ما عليك سوى الضغط على إرسال. وإذا لم يفتح، يرجى مراسلتنا مباشرة على"
             : "Your email app should have opened with your message pre-filled — just hit send. If it didn't open, email us directly at"}{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline">
             {CONTACT_EMAIL}
           </a>
-          。
+          {isArabic ? "." : "."}
         </p>
       </div>
     );
@@ -71,7 +71,7 @@ export default function ContactForm({
       className="rounded-lg border-2 border-brand-green bg-white p-8"
     >
       <h3 className="font-heading text-xl font-bold uppercase text-brand-black">
-        {isChinese ? "联系我们" : "Contact Us"}
+        {isArabic ? "تواصل معنا" : "Contact Us"}
       </h3>
 
       <div className="mt-6 space-y-4">
@@ -80,7 +80,7 @@ export default function ContactForm({
             htmlFor="name"
             className="font-body text-sm font-semibold text-brand-black"
           >
-            {isChinese ? "姓名" : "Full Name"}
+            {isArabic ? "الاسم الكامل" : "Full Name"}
           </label>
           <input
             id="name"
@@ -98,7 +98,7 @@ export default function ContactForm({
             htmlFor="email"
             className="font-body text-sm font-semibold text-brand-black"
           >
-            {isChinese ? "电子邮箱" : "Email"}
+            {isArabic ? "البريد الإلكتروني" : "Email"}
           </label>
           <input
             id="email"
@@ -116,7 +116,7 @@ export default function ContactForm({
             htmlFor="message"
             className="font-body text-sm font-semibold text-brand-black"
           >
-            {isChinese ? "留言内容" : "Message"}
+            {isArabic ? "الرسالة" : "Message"}
           </label>
           <textarea
             id="message"
@@ -140,8 +140,8 @@ export default function ContactForm({
         className="mt-6 w-full rounded border-2 border-brand-green px-8 py-4 font-heading text-sm font-semibold uppercase tracking-wider text-brand-accent transition-colors hover:bg-brand-green hover:text-brand-black disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "submitting"
-          ? isChinese ? "正在提交..." : "Submitting..."
-          : isChinese ? "提交" : "Submit"}
+          ? isArabic ? "جارٍ الإرسال..." : "Submitting..."
+          : isArabic ? "إرسال" : "Submit"}
       </button>
     </form>
   );

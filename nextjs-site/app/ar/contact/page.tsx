@@ -6,18 +6,18 @@ import ContactForm from "@/components/ContactForm";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
 
-const TITLE = "联系我们 | 免费云安全评估";
+const TITLE = "تواصل معنا | تقييم مجاني لأمان السحابة";
 const DESCRIPTION =
-  "联系 T-Mat Global，获取免费的 DevOps 和云安全评估，或了解 CI/CD、云平台及生产运维支持服务。";
+  "تواصل مع T-Mat Global للحصول على تقييم مجاني لـ DevOps وأمان السحابة، أو لمناقشة دعم CI/CD والمنصات السحابية وبيئات الإنتاج.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.t-matglobal.com/zh-cn/contact/",
+    canonical: "https://www.t-matglobal.com/ar/contact/",
     languages: {
       en: "https://www.t-matglobal.com/contact/",
-      "zh-CN": "https://www.t-matglobal.com/zh-cn/contact/",
+      ar: "https://www.t-matglobal.com/ar/contact/",
     },
   },
 };
@@ -25,18 +25,18 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero firstWord="联系" restOfTitle="我们" bgVariant="network" />
+      <PageHero firstWord="تواصل" restOfTitle="معنا" bgVariant="network" />
 
       <section className="bg-brand-grey py-20">
         <ScrollFadeIn className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-heading text-3xl font-bold uppercase leading-tight tracking-tight text-brand-black sm:text-4xl">
-            预约<span className="text-brand-accent">产品演示</span>
+            احجز <span className="text-brand-accent">عرضاً توضيحياً</span>
           </h2>
           <p className="mt-4 font-body text-base text-brand-black/70">
-            选择适合您的时间，我们将向您介绍 T-Mat Global 如何保护您的软件交付流水线。
+            اختر الموعد المناسب لك وسنستعرض معك كيف تحمي T-Mat Global خطوط تسليم البرمجيات لديك.
           </p>
-          <div className="mt-10 text-left">
-            <CalendlyEmbed locale="zh-CN" />
+          <div className="mt-10 text-start">
+            <CalendlyEmbed locale="ar" />
           </div>
         </ScrollFadeIn>
       </section>
@@ -46,12 +46,12 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
             <div>
               <h2 className="font-heading text-3xl font-bold uppercase leading-tight tracking-tight text-brand-black sm:text-4xl">
-                立即<span className="text-brand-accent">联系我们</span>
+                تواصل <span className="text-brand-accent">مباشرة</span>
               </h2>
 
               <Image
                 src="/illustrations/support.svg"
-                alt="客户支持工程师通话插图"
+                alt="رسم توضيحي لمهندس دعم فني"
                 width={600}
                 height={480}
                 className="mt-8 h-auto w-full max-w-md"
@@ -59,7 +59,7 @@ export default function ContactPage() {
 
               <div className="mt-10">
                 <h2 className="font-heading text-sm font-bold uppercase tracking-widest text-brand-black/50">
-                  联系方式
+                  قنوات التواصل
                 </h2>
 
                 <div className="mt-4 space-y-4">
@@ -80,14 +80,14 @@ export default function ContactPage() {
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-grey">
                       <Phone className="h-5 w-5 text-brand-accent" />
                     </span>
-                    +91 9356307015
+                    <span dir="ltr">+91 9356307015</span>
                   </a>
                 </div>
               </div>
             </div>
 
             <div>
-              <ContactForm locale="zh-CN" />
+              <ContactForm locale="ar" />
             </div>
           </div>
         </ScrollFadeIn>

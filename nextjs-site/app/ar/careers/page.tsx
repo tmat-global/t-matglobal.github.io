@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 
-const TITLE = "加入我们 | T-Mat Global 招聘";
+const TITLE = "انضم إلينا | وظائف T-Mat Global";
 const DESCRIPTION =
-  "T-Mat Global Technologies 正在发展壮大。我们欢迎 DevOps、DevSecOps、云安全和平台工程领域的专业人才与我们联系。";
+  "تواصل T-Mat Global Technologies نموها. نرحب بتواصل المتخصصين في DevOps وDevSecOps وأمان السحابة وهندسة المنصات.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.t-matglobal.com/zh-cn/careers/",
+    canonical: "https://www.t-matglobal.com/ar/careers/",
     languages: {
       en: "https://www.t-matglobal.com/careers/",
-      "zh-CN": "https://www.t-matglobal.com/zh-cn/careers/",
+      ar: "https://www.t-matglobal.com/ar/careers/",
     },
   },
 };
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function CareersPage() {
   return (
     <>
-      <PageHero firstWord="加入" restOfTitle="我们" bgVariant="team" />
+      <PageHero firstWord="انضم" restOfTitle="إلينا" bgVariant="team" />
 
       <section className="bg-white py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
@@ -36,15 +36,17 @@ export default function CareersPage() {
           </div>
 
           <p className="font-body text-lg leading-relaxed text-brand-black/80">
-            T-Mat Global Technologies 正在不断发展。作为一家获得
-            DPIIT 认可、专注于 DevSecOps 的企业，并为美国、阿联酋和英国的企业客户提供服务，
-            我们欢迎关注安全、自动化和可靠交付的工程师与我们联系。
+            تواصل T-Mat Global Technologies توسعها المستمر. وبصفتنا شركة
+            معترفاً بها من DPIIT ومتخصصة بالكامل في DevSecOps وتخدم عملاء في
+            الولايات المتحدة والإمارات والمملكة المتحدة، نرحب دائماً بالمهندسين
+            الشغوفين بالأمان والأتمتة والتسليم الموثوق.
           </p>
 
           <p className="mt-6 font-body text-lg leading-relaxed text-brand-black/80">
-            目前我们暂未在此发布具体职位空缺。如果您希望参与未来的招聘机会，
-            并在 DevSecOps 工程、云安全、平台工程或相关领域发展，
-            欢迎将您的简历以及简短的求职意向发送至以下邮箱。
+            لا تتوفر شواغر محددة منشورة هنا في الوقت الحالي. إذا كنت ترغب في
+            أن تكون ضمن قاعدة مرشحينا للفرص المستقبلية في هندسة DevSecOps أو
+            أمان السحابة أو هندسة المنصات، يسعدنا استلام سيرتك الذاتية مع نبذة
+            مختصرة عبر البريد الإلكتروني أدناه.
           </p>
 
           <a

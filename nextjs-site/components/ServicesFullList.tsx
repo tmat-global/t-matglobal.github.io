@@ -1,22 +1,22 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { services } from "@/data/services";
-import { chineseServices } from "@/data/services.zh-cn";
-import { chineseIncluded } from "@/data/services-included.zh-cn";
+import { arabicServices } from "@/data/services.ar";
+import { arabicIncluded } from "@/data/services-included.ar";
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
 
 export default function ServicesFullList({
   locale = "en",
 }: {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
-  const isChinese = locale === "zh-CN";
+  const isArabic = locale === "ar";
 
   return (
     <>
       {services.map((service, index) => {
-        const translation = chineseServices[service.slug];
-        const included = chineseIncluded[service.slug];
+        const translation = arabicServices[service.slug];
+        const included = arabicIncluded[service.slug];
 
         return (
           <section
@@ -30,27 +30,28 @@ export default function ServicesFullList({
                     {String(index + 1).padStart(2, "0")}
                   </p>
                   <h2 className="mt-2 font-heading text-2xl font-bold uppercase tracking-tight text-brand-black sm:text-3xl">
-                    {isChinese ? translation?.title ?? service.title : service.title}
+                    {isArabic ? translation?.title ?? service.title : service.title}
                   </h2>
                   <p className="mt-4 font-body text-base leading-relaxed text-brand-black/70">
-                    {isChinese
+                    {isArabic
                       ? translation?.description ?? service.description
                       : service.expandedDescription[0]}
                   </p>
                   <Link
-                    href={`${isChinese ? "/zh-cn" : ""}/services/${service.slug}`}
+                    href={`${isArabic ? "/ar" : ""}/services/${service.slug}`}
                     className="mt-6 inline-block font-heading text-sm font-semibold uppercase tracking-wide text-brand-accent hover:underline"
                   >
-                    {isChinese ? "查看完整服务详情" : "Read Full Details"} &rarr;
+                    {isArabic ? "عرض التفاصيل الكاملة" : "Read Full Details"}{" "}
+                    <span className="inline-block rtl:rotate-180">&rarr;</span>
                   </Link>
                 </div>
 
                 <div>
                   <p className="font-heading text-sm font-bold uppercase tracking-widest text-brand-black/50">
-                    {isChinese ? "服务内容" : "Sub Services"}
+                    {isArabic ? "ما تشمله الخدمة" : "Sub Services"}
                   </p>
                   <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {(isChinese ? included ?? service.whatsIncluded : service.whatsIncluded).map(
+                    {(isArabic ? included ?? service.whatsIncluded : service.whatsIncluded).map(
                       (item) => (
                         <li
                           key={item}

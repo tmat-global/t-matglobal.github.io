@@ -11,9 +11,9 @@ import { testimonials } from "@/data/testimonials";
 export default function TestimonialCarousel({
   locale = "en",
 }: {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
-  const isChinese = locale === "zh-CN";
+  const isArabic = locale === "ar";
   const [index, setIndex] = useState(0);
   const testimonial = testimonials[index];
 
@@ -38,7 +38,7 @@ export default function TestimonialCarousel({
             className="mb-16"
             segments={[
               {
-                text: isChinese ? "客户评价" : "WHAT OUR CLIENTS SAY",
+                text: isArabic ? "آراء عملائنا" : "WHAT OUR CLIENTS SAY",
                 color: "white",
               },
             ]}
@@ -58,19 +58,19 @@ export default function TestimonialCarousel({
             <button
               type="button"
               onClick={prev}
-              aria-label={isChinese ? "上一条客户评价" : "Previous testimonial"}
-              className="absolute left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-left-4 sm:-translate-x-1/2"
+              aria-label={isArabic ? "التوصية السابقة" : "Previous testimonial"}
+              className="absolute start-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-start-4 sm:-translate-x-1/2 rtl:sm:translate-x-1/2"
             >
-              <ChevronLeft className="h-6 w-6" />
+              <ChevronLeft className="h-6 w-6 rtl:rotate-180" />
             </button>
 
             <button
               type="button"
               onClick={next}
-              aria-label={isChinese ? "下一条客户评价" : "Next testimonial"}
-              className="absolute right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-right-4 sm:translate-x-1/2"
+              aria-label={isArabic ? "التوصية التالية" : "Next testimonial"}
+              className="absolute end-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-end-4 sm:translate-x-1/2 rtl:sm:-translate-x-1/2"
             >
-              <ChevronRight className="h-6 w-6" />
+              <ChevronRight className="h-6 w-6 rtl:rotate-180" />
             </button>
 
             <div className="relative overflow-hidden rounded-lg bg-white px-8 py-14 text-center shadow-xl sm:px-16">
@@ -122,8 +122,8 @@ export default function TestimonialCarousel({
               type="button"
               onClick={() => setIndex(dotIndex)}
               aria-label={
-                isChinese
-                  ? `查看来自 ${item.name} 的客户评价`
+                isArabic
+                  ? `عرض توصية ${item.name}`
                   : `Show testimonial from ${item.name}`
               }
               className={`h-2.5 w-2.5 rounded-full transition-colors ${

@@ -5,9 +5,9 @@ import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
 export default function AboutCompany({
   locale = "en",
 }: {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
-  const isChinese = locale === "zh-CN";
+  const isArabic = locale === "ar";
 
   return (
     <section className="bg-white py-20">
@@ -16,40 +16,40 @@ export default function AboutCompany({
           align="center"
           className="mb-10"
           segments={[
-            { text: isChinese ? "关于" : "ABOUT THE", color: "black" },
-            { text: isChinese ? "公司" : "COMPANY", color: "green" },
+            { text: isArabic ? "عن" : "ABOUT THE", color: "black" },
+            { text: isArabic ? "الشركة" : "COMPANY", color: "green" },
           ]}
         />
 
         <p className="font-body text-xl font-bold text-brand-black">
-          {isChinese
-            ? "我们是 T-Mat Global Technologies，一家专注于 DevSecOps 的印度技术公司。"
+          {isArabic
+            ? "نحن T-Mat Global Technologies، شركة هندية متخصصة بالكامل في خدمات DevSecOps."
             : "We are T-Mat Global Technologies, India's dedicated pure-play DevSecOps company."}
         </p>
 
-        {isChinese ? (
+        {isArabic ? (
           <p className="mt-6 text-justify font-body text-base leading-relaxed text-brand-black/80">
-            我们由一位拥有{" "}
+            تأسست شركتنا على يد مهندس معتمد بشهادة{" "}
             <strong className="font-semibold text-brand-black">
-              AWS DevOps Professional 认证
+              AWS DevOps Professional
             </strong>{" "}
-            的工程师创立。创始人曾在{" "}
+            عمل سابقاً كمهندس DevOps مؤسسي في{" "}
             <strong className="font-semibold text-brand-black">
               T-Mobile USA
-            </strong>{" "}
-            担任企业级 DevOps 工程师。我们将{" "}
-            <strong className="font-semibold text-brand-black">
-              财富 100 强企业生态系统的交付标准
-            </strong>{" "}
-            带给美国、阿联酋和英国的成长型企业。从保护 CI/CD 流水线到提供{" "}
-            <strong className="font-semibold text-brand-black">
-              全天候托管云运维服务
             </strong>
-            ，我们将安全融入客户的软件交付流程，而不是事后补救。作为一家获得{" "}
+            ، لننقل{" "}
             <strong className="font-semibold text-brand-black">
-              印度 DPIIT 认可的初创企业
+              معايير التسليم الخاصة بمنظومة شركات Fortune 100
+            </strong>{" "}
+            إلى الشركات النامية في الولايات المتحدة والإمارات والمملكة المتحدة. من تأمين خطوط أنابيب CI/CD إلى تشغيل{" "}
+            <strong className="font-semibold text-brand-black">
+              العمليات السحابية المُدارة على مدار الساعة
             </strong>
-            ，我们将初创企业的灵活性与企业级的规范相结合。
+            ، نجعل الأمان ميزة أصيلة في طريقة إطلاق عملائنا للبرمجيات، لا مجرد خطوة لاحقة. وبصفتنا{" "}
+            <strong className="font-semibold text-brand-black">
+              شركة ناشئة معترف بها من DPIIT
+            </strong>
+            ، نجمع بين مرونة الشركات الناشئة وانضباط المؤسسات الكبرى.
           </p>
         ) : (
           <p className="mt-6 text-justify font-body text-base leading-relaxed text-brand-black/80">
@@ -80,10 +80,10 @@ export default function AboutCompany({
         )}
 
         <Link
-          href={isChinese ? "/zh-cn/about" : "/about"}
+          href={isArabic ? "/ar/about" : "/about"}
           className="mt-10 block w-full rounded bg-brand-green px-8 py-4 text-center font-heading text-sm font-semibold uppercase tracking-wider text-brand-black transition-colors hover:bg-brand-green-dark sm:inline-block sm:w-auto"
         >
-          {isChinese ? "了解更多" : "Read More"}
+          {isArabic ? "اقرأ المزيد" : "Read More"}
         </Link>
       </ScrollFadeIn>
     </section>

@@ -5,13 +5,13 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
 import { techStack } from "@/data/techStack";
-import { chineseTechDescriptions } from "@/data/techStack.zh-cn";
+import { arabicTechDescriptions } from "@/data/techStack.ar";
 
 const TRIANGLE_PATTERN =
   "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M20%204%20L36%2032%20L4%2032%20Z%27%20fill%3D%27none%27%20stroke%3D%27rgba%280%2C0%2C0%2C0.06%29%27%20stroke-width%3D%271%27/%3E%3C/svg%3E";
 
-export default function TechStackCarousel({ locale = "en" }: { locale?: "en" | "zh-CN" }) {
-  const isChinese = locale === "zh-CN";
+export default function TechStackCarousel({ locale = "en" }: { locale?: "en" | "ar" }) {
+  const isArabic = locale === "ar";
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [flipped, setFlipped] = useState<string | null>(null);
 
@@ -19,8 +19,11 @@ export default function TechStackCarousel({ locale = "en" }: { locale?: "en" | "
     const el = scrollerRef.current;
     if (!el) return;
     const amount = el.clientWidth * 0.8;
+    const delta = isArabic
+      ? direction === "next" ? -amount : amount
+      : direction === "next" ? amount : -amount;
     el.scrollBy({
-      left: direction === "next" ? amount : -amount,
+      left: delta,
       behavior: "smooth",
     });
   };
@@ -50,12 +53,12 @@ export default function TechStackCarousel({ locale = "en" }: { locale?: "en" | "
             align="center"
             className="mb-4"
             segments={[
-              { text: isChinese ? "我们的团队使用" : "OUR TEAM WORKS ON", color: "black" },
-              { text: isChinese ? "以下技术" : "TECHNOLOGIES SUCH AS", color: "green" },
+              { text: isArabic ? "يعمل فريقنا" : "OUR TEAM WORKS ON", color: "black" },
+              { text: isArabic ? "على تقنيات مثل" : "TECHNOLOGIES SUCH AS", color: "green" },
             ]}
           />
           <p className="mb-12 text-center font-body text-sm text-brand-black/50">
-            {isChinese ? "悬停或点击技术卡片，了解我们如何在实际项目中使用这些技术。" : "Hover or tap a card to see how we actually use it in delivery."}
+            {isArabic ? "مرر المؤشر أو اضغط على أي بطاقة لمعرفة كيف نستخدمها فعلياً في تسليم المشاريع." : "Hover or tap a card to see how we actually use it in delivery."}
           </p>
         </ScrollFadeIn>
 
@@ -75,7 +78,7 @@ export default function TechStackCarousel({ locale = "en" }: { locale?: "en" | "
                   role="button"
                   tabIndex={0}
                   aria-pressed={isFlipped}
-                  aria-label={isChinese ? `${tech.name} — 查看使用详情` : `${tech.name} — show usage details`}
+                  aria-label={isArabic ? `${tech.name} — عرض تفاصيل الاستخدام` : `${tech.name} — show usage details`}
                   onMouseEnter={() => setFlipped(tech.name)}
                   onMouseLeave={() =>
                     setFlipped((current) => (current === tech.name ? null : current))
@@ -109,7 +112,7 @@ export default function TechStackCarousel({ locale = "en" }: { locale?: "en" | "
                         {tech.name}
                       </p>
                       <p className="font-body text-[11px] leading-snug text-white/80">
-                        {isChinese ? chineseTechDescriptions[tech.name] ?? tech.description : tech.description}
+                        {isArabic ? arabicTechDescriptions[tech.name] ?? tech.description : tech.description}
                       </p>
                     </div>
                   </div>
@@ -123,18 +126,18 @@ export default function TechStackCarousel({ locale = "en" }: { locale?: "en" | "
           <button
             type="button"
             onClick={() => scroll("prev")}
-            aria-label={isChinese ? "上一组技术" : "Previous technologies"}
+            aria-label={isArabic ? "التقنيات السابقة" : "Previous technologies"}
             className="flex h-12 w-12 items-center justify-center bg-brand-black text-white transition-colors hover:bg-black"
           >
-            <ChevronLeft className="h-6 w-6" />
+            <ChevronLeft className="h-6 w-6 rtl:rotate-180" />
           </button>
           <button
             type="button"
             onClick={() => scroll("next")}
-            aria-label={isChinese ? "下一组技术" : "Next technologies"}
+            aria-label={isArabic ? "التقنيات التالية" : "Next technologies"}
             className="flex h-12 w-12 items-center justify-center bg-brand-green text-brand-black transition-colors hover:bg-brand-green-dark"
           >
-            <ChevronRight className="h-6 w-6" />
+            <ChevronRight className="h-6 w-6 rtl:rotate-180" />
           </button>
         </div>
       </div>

@@ -7,6 +7,7 @@ interface SeoOptions {
   description: string;
   path: string;
   image?: string;
+  locale?: string;
 }
 
 export function seoMeta({
@@ -14,6 +15,7 @@ export function seoMeta({
   description,
   path,
   image,
+  locale = "en_US",
 }: SeoOptions): Pick<Metadata, "alternates" | "openGraph" | "twitter"> {
   const img = image ?? DEFAULT_OG_IMAGE;
   return {
@@ -24,7 +26,7 @@ export function seoMeta({
       url: path,
       siteName: "T-Mat Global",
       type: "website",
-      locale: "en_US",
+      locale,
       images: [{ url: img, width: 1200, height: 630, alt: title }],
     },
     twitter: {

@@ -15,18 +15,18 @@ import {
   ClipboardList,
 } from "lucide-react";
 
-const TITLE = "VaultRak | 托管式 DevSecOps 平台";
+const TITLE = "VaultRak | منصة DevSecOps المُدارة";
 const DESCRIPTION =
-  "VaultRak 提供 CI/CD 流水线安全可视化、基于严重程度的漏洞管理和合规评分跟踪，并由 T-Mat Global 的托管团队提供支持。";
+  "تمنحك منصة VaultRak رؤية مستمرة لأمان خطوط أنابيب CI/CD، وإدارة الثغرات حسب الخطورة، وتتبع مؤشرات الامتثال، بدعم من فريق T-Mat Global المُدار.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.t-matglobal.com/zh-cn/vaultrak/",
+    canonical: "https://www.t-matglobal.com/ar/vaultrak/",
     languages: {
       en: "https://www.t-matglobal.com/vaultrak/",
-      "zh-CN": "https://www.t-matglobal.com/zh-cn/vaultrak/",
+      ar: "https://www.t-matglobal.com/ar/vaultrak/",
     },
   },
 };
@@ -34,39 +34,39 @@ export const metadata: Metadata = {
 const FEATURES = [
   {
     Icon: Workflow,
-    title: "流水线安全可视化",
+    title: "رؤية شاملة لأمان خطوط الأنابيب",
     description:
-      "查看 CI/CD 流水线的每个阶段，包括源代码、构建、测试、扫描和部署。每个步骤的安全状态都清晰呈现，而不是隐藏在构建日志中。",
+      "اعرض كل مرحلة من مراحل خط أنابيب CI/CD، بدءاً من الشيفرة المصدرية والبناء والاختبار وحتى الفحص والنشر، مع إظهار الحالة الأمنية لكل خطوة بوضوح بدلاً من إخفائها داخل سجلات البناء.",
   },
   {
     Icon: ShieldAlert,
-    title: "按严重程度管理漏洞",
+    title: "إدارة الثغرات حسب مستوى الخطورة",
     description:
-      "根据实际可利用性和业务影响对发现的问题进行分类，帮助团队优先修复真正重要的风险，而不是逐一追逐低严重性警报。",
+      "تصنيف النتائج وفق القابلية الفعلية للاستغلال والأثر على الأعمال، مما يساعد الفرق على معالجة المخاطر الجوهرية أولاً بدلاً من ملاحقة التنبيهات منخفضة الأهمية.",
   },
   {
     Icon: Gauge,
-    title: "合规评分跟踪",
+    title: "تتبع مؤشرات الامتثال",
     description:
-      "根据 SOC 2 和 ISO 27001 等框架提供实时合规评分，并利用 VaultRak 从现有工具中自动收集的证据进行评估。",
+      "مؤشرات امتثال فورية متوافقة مع أطر مثل SOC 2 وISO 27001، مدعومة بأدلة تجمعها منصة VaultRak تلقائياً من أدواتكم القائمة.",
   },
   {
     Icon: Activity,
-    title: "实时监控",
+    title: "مراقبة فورية مستمرة",
     description:
-      "持续监控流水线、基础设施和安全状况。随着环境变化及时更新，而不是依赖每周一次的扫描。",
+      "مراقبة متواصلة لخطوط الأنابيب والبنية التحتية والوضع الأمني، مع تحديثات فورية عند تغير البيئة بدلاً من الاعتماد على فحص أسبوعي متأخر.",
   },
   {
     Icon: ListChecks,
-    title: "问题跟踪与修复流程",
+    title: "تتبع المشكلات ومسار المعالجة",
     description:
-      "从发现到解决，全程跟踪每个问题，并提供明确的负责人、处理状态和审计记录，方便团队用于审计。",
+      "متابعة كل مشكلة من لحظة اكتشافها حتى حلها مع تحديد واضح للمسؤول والحالة وسجل تدقيق متكامل جاهز للمراجعة.",
   },
   {
     Icon: Clock,
-    title: "全天候托管运维支持",
+    title: "دعم عمليات مُدار على مدار الساعة",
     description:
-      "VaultRak 不仅是一款软件，还由 T-Mat Global 的托管式 DevSecOps 团队提供支持，全天候关注您的环境。",
+      "ليست VaultRak مجرد برنامج فحسب، بل يدعمها فريق DevSecOps المُدار في T-Mat Global الذي يراقب بيئتكم على مدار الساعة طوال أيام الأسبوع.",
   },
 ];
 
@@ -74,23 +74,23 @@ const STEPS = [
   {
     number: 1,
     Icon: Plug,
-    title: "连接您的流水线",
+    title: "اربط خطوط الأنابيب لديك",
     description:
-      "只需几分钟即可连接 CI/CD 工具、云账户和代码仓库，并采用只读范围及最小权限访问方式。",
+      "اربط أدوات CI/CD والحسابات السحابية ومستودعات الكود خلال دقائق بصلاحيات قراءة فقط ومبدأ أقل امتياز.",
   },
   {
     number: 2,
     Icon: Radar,
-    title: "VaultRak 持续监控",
+    title: "مراقبة مستمرة عبر VaultRak",
     description:
-      "自动扫描、安全态势跟踪和合规证据收集全天候运行，无需人工触发。",
+      "تعمل عمليات الفحص المؤتمت وتتبع الوضع الأمني وجمع أدلة الامتثال على مدار الساعة دون تدخل يدوي.",
   },
   {
     number: 3,
     Icon: ClipboardList,
-    title: "获取优先级明确的问题",
+    title: "احصل على مهام معالجة مرتبة الأولوية",
     description:
-      "每个发现的问题都会进行评分、跟踪并分配给相应负责人，同时提供清晰的修复建议和状态信息。",
+      "يتم تقييم كل نتيجة وتتبعها وإسنادها إلى المسؤول المختص مع إرشادات معالجة واضحة وحالة متابعة محدثة.",
   },
 ];
 
@@ -102,7 +102,7 @@ export default function VaultRakPage() {
 
         <ScrollFadeIn className="relative z-10 mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 lg:px-8">
           <p className="font-heading text-sm font-semibold uppercase tracking-widest text-brand-green-light">
-            托管式 DevSecOps 平台
+            منصة DevSecOps المُدارة
           </p>
 
           <h1 className="mt-4 font-heading text-5xl font-bold uppercase leading-none tracking-tight text-white sm:text-6xl md:text-7xl">
@@ -110,8 +110,9 @@ export default function VaultRakPage() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl font-body text-lg text-white/80">
-            持续掌握流水线安全状态、漏洞管理和合规评分，并由 T-Mat
-            Global 的 24/7 托管式 DevSecOps 团队提供支持。
+            رؤية مستمرة لأمان خطوط الأنابيب، وإدارة الثغرات، ومؤشرات
+            الامتثال، مدعومة بفريق DevSecOps المُدار من T-Mat Global على مدار
+            الساعة.
           </p>
 
           <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
@@ -121,14 +122,14 @@ export default function VaultRakPage() {
               rel="noopener noreferrer"
               className="block rounded bg-brand-green px-8 py-4 text-center font-heading text-sm font-semibold uppercase tracking-wider text-brand-black transition-colors hover:bg-brand-green-dark sm:inline-block"
             >
-              启动 VaultRak
+              تشغيل VaultRak
             </a>
 
             <Link
-              href="/zh-cn/schedule-demo/"
+              href="/ar/schedule-demo/"
               className="block rounded border-2 border-white px-8 py-4 text-center font-heading text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand-black sm:inline-block"
             >
-              预约产品演示
+              احجز عرضاً توضيحياً
             </Link>
           </div>
         </ScrollFadeIn>
@@ -138,8 +139,8 @@ export default function VaultRakPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollFadeIn>
             <h2 className="text-center font-heading text-3xl font-bold uppercase tracking-tight text-brand-black sm:text-4xl">
-              团队所需的一切，尽在
-              <span className="text-brand-accent"> 一个平台</span>
+              كل ما يحتاجه فريقك في
+              <span className="text-brand-accent"> منصة واحدة</span>
             </h2>
           </ScrollFadeIn>
 
@@ -169,7 +170,7 @@ export default function VaultRakPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <ScrollFadeIn>
             <h2 className="text-center font-heading text-3xl font-bold uppercase tracking-tight text-brand-black sm:text-4xl">
-              工作<span className="text-brand-accent">流程</span>
+              كيف <span className="text-brand-accent">تعمل المنصة</span>
             </h2>
           </ScrollFadeIn>
 
@@ -184,7 +185,7 @@ export default function VaultRakPage() {
                   <Icon className="h-7 w-7 text-brand-black" />
                 </div>
                 <p className="mt-4 font-heading text-sm font-bold uppercase tracking-widest text-brand-accent">
-                  步骤 {number}
+                  الخطوة {number}
                 </p>
                 <h3 className="mt-2 font-heading text-xl font-bold uppercase tracking-tight text-brand-black">
                   {title}
@@ -201,8 +202,8 @@ export default function VaultRakPage() {
       <section className="bg-brand-black py-20">
         <ScrollFadeIn className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-heading text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
-            查看 <span className="text-brand-green-light">VaultRak</span>
-            实际运行效果
+            شاهد <span className="text-brand-green-light">VaultRak</span>
+            أثناء العمل
           </h2>
 
           <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-lg shadow-2xl ring-1 ring-white/10">
@@ -210,12 +211,12 @@ export default function VaultRakPage() {
               <span className="h-3 w-3 rounded-full bg-red-500" />
               <span className="h-3 w-3 rounded-full bg-yellow-400" />
               <span className="h-3 w-3 rounded-full bg-green-500" />
-              <div className="ml-3 h-5 flex-1 rounded bg-white/10" />
+              <div className="ms-3 h-5 flex-1 rounded bg-white/10" />
             </div>
             <div className="relative aspect-[16/10] w-full">
               <Image
                 src="/vaultrak.png"
-                alt="VaultRak 仪表板，展示漏洞数量、流水线安全状态、合规评分和近期发现的问题"
+                alt="لوحة تحكم VaultRak التي تعرض عدد الثغرات وحالة أمان خطوط الأنابيب ومؤشر الامتثال وأحدث النتائج"
                 fill
                 className="object-cover"
               />
@@ -227,13 +228,13 @@ export default function VaultRakPage() {
       <section className="bg-brand-green py-16">
         <ScrollFadeIn className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-brand-black sm:text-3xl">
-            在您的流水线中体验 VaultRak
+            شاهد VaultRak يعمل على خطوط الأنابيب لديك
           </h2>
           <Link
-            href="/zh-cn/schedule-demo/"
+            href="/ar/schedule-demo/"
             className="mt-8 block w-full rounded bg-brand-black px-10 py-5 text-center font-heading text-lg font-bold uppercase tracking-wider text-white transition-colors hover:bg-black sm:inline-block sm:w-auto sm:text-xl"
           >
-            预约产品演示
+            احجز عرضاً توضيحياً
           </Link>
         </ScrollFadeIn>
       </section>

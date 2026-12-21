@@ -5,15 +5,15 @@ export default function CalendlyEmbed({
   locale = "en",
 }: {
   height?: number;
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
   return (
     <div className="overflow-hidden rounded-lg border border-brand-black/10 shadow-lg">
       <iframe
         src={CALENDLY_URL}
         title={
-          locale === "zh-CN"
-            ? "预约 T-Mat Global 产品演示"
+          locale === "ar"
+            ? "احجز عرضاً توضيحياً مع T-Mat Global"
             : "Schedule a demo with T-Mat Global"
         }
         className="w-full"

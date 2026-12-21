@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Oswald, Poppins } from "next/font/google";
+import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "../globals.css";
 
 import Header from "@/components/Header";
@@ -10,23 +10,24 @@ import ScrollToTop from "@/components/ScrollToTop";
 import CookieBanner from "@/components/CookieBanner";
 import SmoothScroll from "@/components/SmoothScroll";
 
-const oswald = Oswald({
-  subsets: ["latin"],
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-heading",
   display: "swap",
 });
 
-const poppins = Poppins({
-  subsets: ["latin"],
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });
 
 const SITE_URL = "https://www.t-matglobal.com";
-const TITLE = "T-Mat Global | DevOps、云安全与 DevSecOps 服务";
+const TITLE = "T-Mat Global | خدمات DevOps وأمان السحابة وDevSecOps";
 const DESCRIPTION =
-  "T-Mat Global 是一家获得印度 DPIIT 认可的技术公司，提供 DevOps、DevSecOps、云基础设施、网络安全及生产环境运维服务。";
+  "T-Mat Global شركة تقنية معترف بها من DPIIT في الهند، تقدم خدمات DevOps وDevSecOps وأمان البنية التحتية السحابية والأمن السيبراني والعمليات المُدارة على مدار الساعة.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,10 +39,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
-    url: `${SITE_URL}/zh-cn/`,
+    url: `${SITE_URL}/ar/`,
     siteName: "T-Mat Global",
     type: "website",
-    locale: "zh_CN",
+    locale: "ar_AE",
     images: [
       {
         url: "/og-image.png",
@@ -72,26 +73,26 @@ const organizationJsonLd = {
     "@type": "PostalAddress",
     addressCountry: "IN",
   },
-  areaServed: ["CN", "US", "AE", "GB", "IN"],
+  areaServed: ["AE", "SA", "QA", "OM", "KW", "BH", "US", "GB", "IN"],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
     email: "info@t-matglobal.com",
     telephone: "+91-9356307015",
-    availableLanguage: ["Chinese", "English"],
+    availableLanguage: ["Arabic", "English"],
   },
   sameAs: ["https://www.linkedin.com/company/tmatglobal/"],
 };
 
-export default function ChineseRootLayout({
+export default function ArabicRootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="ar" dir="rtl">
       <body
-        className={`${oswald.variable} ${poppins.variable} font-body antialiased`}
+        className={`${cairo.variable} ${ibmPlexArabic.variable} font-body antialiased`}
       >
         <script
           type="application/ld+json"
@@ -99,14 +100,14 @@ export default function ChineseRootLayout({
             __html: JSON.stringify(organizationJsonLd),
           }}
         />
-        <Header locale="zh-CN" />
+        <Header locale="ar" />
         <SmoothScroll />
         <main>{children}</main>
-        <Footer locale="zh-CN" />
-        <FloatingContactPill locale="zh-CN" />
-        <WhatsAppButton locale="zh-CN" />
-        <ScrollToTop locale="zh-CN" />
-        <CookieBanner locale="zh-CN" />
+        <Footer locale="ar" />
+        <FloatingContactPill locale="ar" />
+        <WhatsAppButton locale="ar" />
+        <ScrollToTop locale="ar" />
+        <CookieBanner locale="ar" />
       </body>
     </html>
   );

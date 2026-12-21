@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 
 type ScrollToTopProps = {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 };
 
 export default function ScrollToTop({ locale = "en" }: ScrollToTopProps) {
   const [isVisible, setIsVisible] = useState(false);
-  const isChinese = locale === "zh-CN";
+  const isArabic = locale === "ar";
 
   useEffect(() => {
     const handleScroll = () => setIsVisible(window.scrollY > 400);
@@ -22,8 +22,8 @@ export default function ScrollToTop({ locale = "en" }: ScrollToTopProps) {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      aria-label={isChinese ? "返回顶部" : "Scroll to top"}
-      className="fixed bottom-24 right-6 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-brand-black text-white shadow-lg transition-transform hover:scale-105"
+      aria-label={isArabic ? "العودة إلى الأعلى" : "Scroll to top"}
+      className="fixed bottom-24 end-6 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-brand-black text-white shadow-lg transition-transform hover:scale-105"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

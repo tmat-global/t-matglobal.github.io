@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 type FooterProps = {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 };
 
 function LinkedInIcon({ className = "h-5 w-5" }: { className?: string }) {
@@ -27,29 +27,29 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Footer({ locale = "en" }: FooterProps) {
-  const isChinese = locale === "zh-CN";
-  const prefix = isChinese ? "/zh-cn" : "";
+  const isArabic = locale === "ar";
+  const prefix = isArabic ? "/ar" : "";
 
   const navLinks = [
-    { href: "/", label: isChinese ? "首页" : "Home" },
-    { href: "/services", label: isChinese ? "服务" : "Services" },
-    { href: "/our-work", label: isChinese ? "项目案例" : "Our Work" },
+    { href: "/", label: isArabic ? "الرئيسية" : "Home" },
+    { href: "/services", label: isArabic ? "الخدمات" : "Services" },
+    { href: "/our-work", label: isArabic ? "أعمالنا" : "Our Work" },
     { href: "/vaultrak", label: "VaultRak" },
-    { href: "/blog", label: isChinese ? "博客" : "Blog" },
-    { href: "/about", label: isChinese ? "关于我们" : "About Us" },
-    { href: "/contact", label: isChinese ? "联系我们" : "Contact Us" },
+    { href: "/blog", label: isArabic ? "المدونة" : "Blog" },
+    { href: "/about", label: isArabic ? "من نحن" : "About Us" },
+    { href: "/contact", label: isArabic ? "تواصل معنا" : "Contact Us" },
   ];
 
   const sitemapLinks = [
     {
       href: "/privacy-policy",
-      label: isChinese ? "隐私政策" : "Privacy Policy",
+      label: isArabic ? "سياسة الخصوصية" : "Privacy Policy",
     },
     {
       href: "/terms-conditions",
-      label: isChinese ? "条款与条件" : "Terms & Conditions",
+      label: isArabic ? "الشروط والأحكام" : "Terms & Conditions",
     },
-    { href: "/careers", label: isChinese ? "招聘" : "Careers" },
+    { href: "/careers", label: isArabic ? "الوظائف" : "Careers" },
   ];
 
   const localizedHref = (href: string) =>
@@ -57,19 +57,19 @@ export default function Footer({ locale = "en" }: FooterProps) {
 
   return (
     <footer className="bg-brand-green text-brand-black">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-12 px-4 py-16 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-3 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-12 px-4 py-16 text-center sm:grid-cols-2 sm:text-start lg:grid-cols-3 lg:px-8">
         <div>
           <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-black/70">
-            {isChinese ? "联系电话" : "Contact No."}
+            {isArabic ? "رقم التواصل" : "Contact No."}
           </h3>
-          <p className="mt-4 font-body text-lg font-semibold">
+          <p className="mt-4 font-body text-lg font-semibold" dir="ltr">
             +91 9356307015
           </p>
         </div>
 
         <div>
           <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-black/70">
-            {isChinese ? "电子邮箱" : "Email"}
+            {isArabic ? "البريد الإلكتروني" : "Email"}
           </h3>
           <p className="mt-4 font-body text-brand-black/80">
             info@t-matglobal.com
@@ -78,16 +78,16 @@ export default function Footer({ locale = "en" }: FooterProps) {
 
         <div>
           <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-black/70">
-            {isChinese ? "地址" : "Address"}
+            {isArabic ? "العنوان" : "Address"}
           </h3>
           <p className="mt-4 font-body text-brand-black/80">
-            {isChinese ? "印度，浦那" : "Pune, India"}
+            {isArabic ? "بونه، الهند" : "Pune, India"}
           </p>
         </div>
 
         <div>
           <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-black/70">
-            {isChinese ? "网站导航" : "Navigation"}
+            {isArabic ? "التنقل" : "Navigation"}
           </h3>
           <ul className="mt-4 space-y-2">
             {navLinks.map((link) => (
@@ -105,7 +105,7 @@ export default function Footer({ locale = "en" }: FooterProps) {
 
         <div>
           <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-black/70">
-            {isChinese ? "网站地图" : "Sitemap"}
+            {isArabic ? "خريطة الموقع" : "Sitemap"}
           </h3>
           <ul className="mt-4 space-y-2">
             {sitemapLinks.map((link) => (
@@ -123,13 +123,13 @@ export default function Footer({ locale = "en" }: FooterProps) {
 
         <div>
           <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-black/70">
-            {isChinese ? "商务咨询" : "For Any Business Inquiry"}
+            {isArabic ? "للاستفسارات التجارية" : "For Any Business Inquiry"}
           </h3>
           <Link
             href={localizedHref("/contact")}
             className="mt-4 block w-full rounded bg-brand-grey px-6 py-3 font-heading text-sm font-semibold uppercase tracking-wider text-brand-black transition-colors hover:bg-white sm:inline-block sm:w-auto"
           >
-            {isChinese ? "立即联系" : "Apply Now"}
+            {isArabic ? "تواصل الآن" : "Apply Now"}
           </Link>
         </div>
       </div>
@@ -154,7 +154,7 @@ export default function Footer({ locale = "en" }: FooterProps) {
       <div className="border-t border-brand-black/10 py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 sm:px-6 lg:px-8">
           <p className="font-heading text-xs font-bold uppercase tracking-widest text-brand-black/60">
-            {isChinese ? "认可机构" : "Recognized By"}
+            {isArabic ? "معتمدون من" : "Recognized By"}
           </p>
           <div className="rounded-lg bg-white px-5 py-3 shadow-sm">
             <Image
@@ -171,7 +171,7 @@ export default function Footer({ locale = "en" }: FooterProps) {
       <div className="border-t border-brand-black/10">
         <p className="mx-auto max-w-7xl px-4 py-6 text-center font-body text-xs text-brand-black/60 sm:px-6 lg:px-8">
           &copy; {new Date().getFullYear()} T-Mat Global Technologies Pvt. Ltd.
-          {isChinese ? "。保留所有权利。" : " All rights reserved."} CIN:
+          {isArabic ? " جميع الحقوق محفوظة." : " All rights reserved."} CIN:
           U62010PN2026PTC252419
         </p>
       </div>

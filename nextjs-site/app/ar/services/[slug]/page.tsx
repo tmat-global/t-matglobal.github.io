@@ -5,9 +5,9 @@ import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import { services } from "@/data/services";
-import { chineseServices } from "@/data/services.zh-cn";
-import { chineseIncluded } from "@/data/services-included.zh-cn";
-import { chineseServiceDetails } from "@/data/services-detail.zh-cn";
+import { arabicServices } from "@/data/services.ar";
+import { arabicIncluded } from "@/data/services-included.ar";
+import { arabicServiceDetails } from "@/data/services-detail.ar";
 import { seoMeta } from "@/lib/seo";
 
 interface ServiceDetailPageProps {
@@ -24,12 +24,12 @@ export function generateMetadata({
   params,
 }: ServiceDetailPageProps): Metadata {
   const service = services.find((item) => item.slug === params.slug);
-  const translation = chineseServices[params.slug];
-  const detail = chineseServiceDetails[params.slug];
+  const translation = arabicServices[params.slug];
+  const detail = arabicServiceDetails[params.slug];
 
   if (!service || !translation || !detail) return {};
 
-  const path = `/zh-cn/services/${service.slug}/`;
+  const path = `/ar/services/${service.slug}/`;
 
   return {
     title: detail.seoTitle,
@@ -38,24 +38,25 @@ export function generateMetadata({
       title: detail.seoTitle,
       description: translation.description,
       path,
+      locale: "ar_AE",
     }),
     alternates: {
       canonical: `https://www.t-matglobal.com${path}`,
       languages: {
         en: `https://www.t-matglobal.com/services/${service.slug}/`,
-        "zh-CN": `https://www.t-matglobal.com${path}`,
+        ar: `https://www.t-matglobal.com${path}`,
       },
     },
   };
 }
 
-export default function ChineseServiceDetailPage({
+export default function ArabicServiceDetailPage({
   params,
 }: ServiceDetailPageProps) {
   const service = services.find((item) => item.slug === params.slug);
-  const translation = chineseServices[params.slug];
-  const included = chineseIncluded[params.slug];
-  const detail = chineseServiceDetails[params.slug];
+  const translation = arabicServices[params.slug];
+  const included = arabicIncluded[params.slug];
+  const detail = arabicServiceDetails[params.slug];
 
   if (!service || !translation || !included || !detail) notFound();
 
@@ -95,8 +96,8 @@ export default function ChineseServiceDetailPage({
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             segments={[
-              { text: "服务", color: "black" },
-              { text: "内容", color: "green" },
+              { text: "ما تشمله", color: "black" },
+              { text: "الخدمة", color: "green" },
             ]}
           />
           <ul className="mt-8 space-y-4">
@@ -117,8 +118,8 @@ export default function ChineseServiceDetailPage({
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             segments={[
-              { text: "适合", color: "black" },
-              { text: "客户", color: "green" },
+              { text: "لمن صُممت", color: "black" },
+              { text: "هذه الخدمة", color: "green" },
             ]}
           />
           <p className="mt-6 font-body text-lg leading-relaxed text-brand-black">
@@ -130,10 +131,10 @@ export default function ChineseServiceDetailPage({
       <section className="bg-brand-green py-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <Link
-            href="/zh-cn/contact"
+            href="/ar/contact"
             className="block w-full rounded bg-brand-black px-10 py-5 font-heading text-lg font-bold uppercase tracking-wider text-white transition-colors hover:bg-black sm:inline-block sm:w-auto sm:text-xl"
           >
-            免费获取 DevSecOps 安全评估
+            احصل على تقييم DevSecOps مجاني
           </Link>
         </div>
       </section>

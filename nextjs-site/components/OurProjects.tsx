@@ -4,23 +4,23 @@ import SectionHeading from "@/components/SectionHeading";
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
 import { projects } from "@/data/projects";
 
-const chineseCaptions: Record<string, string> = {
+const arabicCaptions: Record<string, string> = {
   "hotel-ops":
-    "为多物业酒店管理平台提供 CI/CD 流水线、云基础设施及全天候安全运营服务",
+    "خطوط أنابيب CI/CD وبنية سحابية وعمليات أمان مُدارة على مدار الساعة لمنصة عمليات فندقية متعددة الفروع",
   healthcare:
-    "作为客户的软件开发合作伙伴，完成医院管理平台的全周期开发与安全交付",
+    "تطوير وتسليم آمن متكامل لمنصة إدارة مستشفيات بصفتنا الشريك التقني لتطوير البرمجيات للعميل",
   erp:
-    "为国际客户提供制造业 ERP 系统的端到端开发、部署及托管运营服务",
+    "تطوير ونشر وتشغيل مُدار شامل لنظام تخطيط موارد المؤسسات (ERP) الصناعي لعميل دولي",
   lims:
-    "为医疗软件客户设计、开发并安全交付医学实验室信息管理平台",
+    "تصميم وبناء وتسليم آمن لمنصة إدارة معلومات المختبرات الطبية لعميل في قطاع البرمجيات الصحية",
 };
 
 export default function OurProjects({
   locale = "en",
 }: {
-  locale?: "en" | "zh-CN";
+  locale?: "en" | "ar";
 }) {
-  const isChinese = locale === "zh-CN";
+  const isArabic = locale === "ar";
 
   return (
     <section className="bg-brand-green py-20">
@@ -30,26 +30,26 @@ export default function OurProjects({
           className="mb-6"
           segments={[
             {
-              text: isChinese ? "我们的项目" : "OUR PROJECTS",
+              text: isArabic ? "مشاريعنا" : "OUR PROJECTS",
               color: "black",
             },
           ]}
         />
 
         <p className="mx-auto max-w-2xl font-body text-base leading-relaxed text-brand-black/80">
-          {isChinese
-            ? "从作为值得信赖的开发合作伙伴构建完整平台，到保障平台安全并提供生产环境运营服务，以下是我们的实际项目成果。"
+          {isArabic
+            ? "من بناء منصات متكاملة بصفتنا شريك تطوير موثوق، إلى تأمينها وتشغيلها في بيئة الإنتاج، إليكم نماذج من أعمالنا الفعلية."
             : "From building complete platforms as a trusted development partner to securing and operating them in production, here’s where our work runs live."}
         </p>
 
         <Link
-          href={isChinese ? "/zh-cn/our-work" : "/our-work"}
+          href={isArabic ? "/ar/our-work" : "/our-work"}
           className="mt-8 block w-full rounded border-2 border-brand-black px-8 py-4 text-center font-heading text-sm font-semibold uppercase tracking-wider text-brand-black transition-colors hover:bg-brand-black hover:text-white sm:inline-block sm:w-auto"
         >
-          {isChinese ? "查看更多" : "View More"}
+          {isArabic ? "عرض المزيد" : "View More"}
         </Link>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 text-left sm:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 gap-8 text-start sm:grid-cols-2">
           {projects.map((project, i) => (
             <ScrollFadeIn
               key={project.slug}
@@ -60,15 +60,15 @@ export default function OurProjects({
                 <span className="h-3 w-3 rounded-full bg-red-500" />
                 <span className="h-3 w-3 rounded-full bg-yellow-400" />
                 <span className="h-3 w-3 rounded-full bg-green-500" />
-                <div className="ml-3 h-5 flex-1 rounded bg-white/10" />
+                <div className="ms-3 h-5 flex-1 rounded bg-white/10" />
               </div>
 
               <div className="relative aspect-[16/10] w-full">
                 <Image
                   src={project.image}
                   alt={
-                    isChinese
-                      ? `${project.name}平台仪表板截图`
+                    isArabic
+                      ? `لقطة شاشة للوحة تحكم منصة ${project.name}`
                       : `Dashboard screenshot of the ${project.name} platform`
                   }
                   fill
@@ -81,8 +81,8 @@ export default function OurProjects({
                   {project.name}
                 </p>
                 <p className="mt-2 font-body text-sm leading-relaxed text-brand-black/70">
-                  {isChinese
-                    ? chineseCaptions[project.slug] ?? project.caption
+                  {isArabic
+                    ? arabicCaptions[project.slug] ?? project.caption
                     : project.caption}
                 </p>
               </div>

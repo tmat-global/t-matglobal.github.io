@@ -6,7 +6,7 @@ const SITE_URL = "https://www.t-matglobal.com";
 
 function route(url: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "monthly"): MetadataRoute.Sitemap[number] {
   const englishPath = url.replace(SITE_URL, "");
-  const chinesePath = `/zh-cn${englishPath === "/" ? "/" : englishPath}`;
+  const arabicPath = `/ar${englishPath === "/" ? "/" : englishPath}`;
   return {
     url,
     changeFrequency,
@@ -14,7 +14,7 @@ function route(url: string, priority: number, changeFrequency: MetadataRoute.Sit
     alternates: {
       languages: {
         en: url,
-        "zh-CN": `${SITE_URL}${chinesePath}`,
+        ar: `${SITE_URL}${arabicPath}`,
       },
     },
   };
@@ -37,16 +37,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = staticPaths.flatMap(([path, priority, frequency]) => {
     const english = route(`${SITE_URL}${path}`, priority, frequency);
-    const chinesePath = `/zh-cn${path === "/" ? "/" : path}`;
+    const arabicPath = `/ar${path === "/" ? "/" : path}`;
     return [
       english,
       {
         ...english,
-        url: `${SITE_URL}${chinesePath}`,
+        url: `${SITE_URL}${arabicPath}`,
         alternates: {
           languages: {
             en: `${SITE_URL}${path}`,
-            "zh-CN": `${SITE_URL}${chinesePath}`,
+            ar: `${SITE_URL}${arabicPath}`,
           },
         },
       },
@@ -58,13 +58,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [
       route(`${SITE_URL}${path}`, 0.8),
       {
-        url: `${SITE_URL}/zh-cn${path}`,
+        url: `${SITE_URL}/ar${path}`,
         changeFrequency: "monthly" as const,
         priority: 0.8,
         alternates: {
           languages: {
             en: `${SITE_URL}${path}`,
-            "zh-CN": `${SITE_URL}/zh-cn${path}`,
+            ar: `${SITE_URL}/ar${path}`,
           },
         },
       },
