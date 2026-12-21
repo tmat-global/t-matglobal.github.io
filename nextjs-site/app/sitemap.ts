@@ -15,6 +15,7 @@ function route(url: string, priority: number, changeFrequency: MetadataRoute.Sit
       languages: {
         en: url,
         ar: `${SITE_URL}${arabicPath}`,
+        "x-default": url,
       },
     },
   };
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
     ["/", 1, "weekly"],
     ["/services/", 0.9, "weekly"],
+    ["/gcc/", 0.85, "weekly"],
     ["/our-work/", 0.8, "monthly"],
     ["/vaultrak/", 0.9, "weekly"],
     ["/about/", 0.7, "monthly"],
@@ -47,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           languages: {
             en: `${SITE_URL}${path}`,
             ar: `${SITE_URL}${arabicPath}`,
+            "x-default": `${SITE_URL}${path}`,
           },
         },
       },
@@ -65,6 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           languages: {
             en: `${SITE_URL}${path}`,
             ar: `${SITE_URL}/ar${path}`,
+            "x-default": `${SITE_URL}${path}`,
           },
         },
       },

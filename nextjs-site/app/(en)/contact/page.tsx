@@ -6,6 +6,7 @@ import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
+import { buildBreadcrumbSchema, buildContactPageSchema } from "@/lib/schema";
 
 const TITLE =
   "Contact | Free Cloud Security Assessment";
@@ -19,8 +20,27 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const contactJsonLd = buildContactPageSchema({
+    name: TITLE,
+    description: DESCRIPTION,
+    url: "/contact/",
+    inLanguage: "en",
+  });
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Contact", url: "/contact/" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <PageHero firstWord="CONTACT" restOfTitle="US" bgVariant="network" />
 
       <section className="bg-brand-grey py-20">

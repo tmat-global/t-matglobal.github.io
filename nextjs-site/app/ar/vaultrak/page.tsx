@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     languages: {
       en: "https://www.t-matglobal.com/vaultrak/",
       ar: "https://www.t-matglobal.com/ar/vaultrak/",
+      "x-default": "https://www.t-matglobal.com/vaultrak/",
     },
   },
 };

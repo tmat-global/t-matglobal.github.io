@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "سياسة الخصوصية | T-Mat Global",
+  title: "سياسة الخصوصية",
   description:
     "تعرّف على كيفية جمع شركة T-Mat Global لبيانات زوار الموقع والعملاء واستخدامها وحمايتها.",
   alternates: {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     languages: {
       en: "https://www.t-matglobal.com/privacy-policy/",
       ar: "https://www.t-matglobal.com/ar/privacy-policy/",
+      "x-default": "https://www.t-matglobal.com/privacy-policy/",
     },
   },
 };

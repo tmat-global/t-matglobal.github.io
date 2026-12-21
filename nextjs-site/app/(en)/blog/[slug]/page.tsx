@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { getAllPostSlugs, getPostBySlug } from "@/lib/blog";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const SITE_URL = "https://www.t-matglobal.com";
 
@@ -27,11 +28,11 @@ export function generateMetadata({ params }: BlogPostPageProps): Metadata {
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}/` },
+    alternates: { canonical: `${SITE_URL}/blog/${post.slug}/` },
     openGraph: {
       title: post.title,
       description: post.description,
-      url: `/blog/${post.slug}/`,
+      url: `${SITE_URL}/blog/${post.slug}/`,
       siteName: "T-Mat Global",
       type: "article",
       publishedTime: post.date,
@@ -89,11 +90,21 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
     },
   };
 
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Blog", url: "/blog/" },
+    { name: post.title, url: `/blog/${post.slug}/` },
+  ]);
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <section className="relative flex min-h-[45vh] items-end overflow-hidden bg-brand-black">
@@ -134,6 +145,38 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           className="prose prose-lg mx-auto max-w-3xl px-4 prose-headings:font-heading prose-headings:uppercase prose-headings:tracking-tight prose-headings:text-brand-black prose-p:font-body prose-p:text-brand-black/80 prose-a:text-brand-accent prose-strong:text-brand-black sm:px-6 lg:px-8"
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
+
+        <div className="mx-auto mt-16 max-w-3xl border-t border-brand-black/10 px-4 pt-10 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-lg font-bold uppercase tracking-wide text-brand-black">
+            Related DevSecOps &amp; Cloud Security Services
+          </h2>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link
+              href="/services/cicd-pipeline-security/"
+              className="rounded-full border border-brand-black/15 px-4 py-2 font-body text-sm font-medium text-brand-black transition-colors hover:border-brand-accent hover:text-brand-accent"
+            >
+              CI/CD Pipeline Security
+            </Link>
+            <Link
+              href="/services/cloud-security/"
+              className="rounded-full border border-brand-black/15 px-4 py-2 font-body text-sm font-medium text-brand-black transition-colors hover:border-brand-accent hover:text-brand-accent"
+            >
+              Cloud Security (AWS, Azure, GCP)
+            </Link>
+            <Link
+              href="/services/container-kubernetes-security/"
+              className="rounded-full border border-brand-black/15 px-4 py-2 font-body text-sm font-medium text-brand-black transition-colors hover:border-brand-accent hover:text-brand-accent"
+            >
+              Container &amp; Kubernetes Security
+            </Link>
+            <Link
+              href="/services/managed-devsecops/"
+              className="rounded-full border border-brand-black/15 px-4 py-2 font-body text-sm font-medium text-brand-black transition-colors hover:border-brand-accent hover:text-brand-accent"
+            >
+              24/7 Managed DevSecOps
+            </Link>
+          </div>
+        </div>
       </article>
 
       <section className="bg-brand-green py-16">

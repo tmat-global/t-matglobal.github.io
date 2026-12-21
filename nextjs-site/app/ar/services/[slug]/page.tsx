@@ -9,6 +9,7 @@ import { arabicServices } from "@/data/services.ar";
 import { arabicIncluded } from "@/data/services-included.ar";
 import { arabicServiceDetails } from "@/data/services-detail.ar";
 import { seoMeta } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/schema";
 
 interface ServiceDetailPageProps {
   params: { slug: string };
@@ -60,8 +61,28 @@ export default function ArabicServiceDetailPage({
 
   if (!service || !translation || !included || !detail) notFound();
 
+  const serviceJsonLd = buildServiceSchema({
+    name: translation.title,
+    description: translation.description,
+    url: `/ar/services/${service.slug}/`,
+    inLanguage: "ar",
+  });
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "الرئيسية", url: "/ar/" },
+    { name: "الخدمات", url: "/ar/services/" },
+    { name: translation.title, url: `/ar/services/${service.slug}/` },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <PageHero
         firstWord={translation.title}
         bgVariant="vault"

@@ -5,6 +5,7 @@ import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
+import { buildBreadcrumbSchema, buildContactPageSchema } from "@/lib/schema";
 
 const TITLE = "تواصل معنا | تقييم مجاني لأمان السحابة";
 const DESCRIPTION =
@@ -18,13 +19,33 @@ export const metadata: Metadata = {
     languages: {
       en: "https://www.t-matglobal.com/contact/",
       ar: "https://www.t-matglobal.com/ar/contact/",
+      "x-default": "https://www.t-matglobal.com/contact/",
     },
   },
 };
 
 export default function ContactPage() {
+  const contactJsonLd = buildContactPageSchema({
+    name: TITLE,
+    description: DESCRIPTION,
+    url: "/ar/contact/",
+    inLanguage: "ar",
+  });
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "الرئيسية", url: "/ar/" },
+    { name: "تواصل معنا", url: "/ar/contact/" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <PageHero firstWord="تواصل" restOfTitle="معنا" bgVariant="network" />
 
       <section className="bg-brand-grey py-20">

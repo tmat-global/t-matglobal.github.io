@@ -4,7 +4,7 @@ import BlogCard from "@/components/BlogCard";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "المدونة | T-Mat Global",
+  title: "المدونة التقنية في DevOps وأمان السحابة",
   description:
     "مقالات تقنية وأدلة عملية حول DevOps والحوسبة السحابية وDevSecOps والأمن السيبراني.",
   alternates: {
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     languages: {
       en: "https://www.t-matglobal.com/blog/",
       ar: "https://www.t-matglobal.com/ar/blog/",
+      "x-default": "https://www.t-matglobal.com/blog/",
     },
   },
 };

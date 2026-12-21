@@ -6,6 +6,7 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import { services } from "@/data/services";
 import Image from "next/image";
+import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/schema";
 
 interface ServiceDetailPageProps {
   params: { slug: string };
@@ -43,9 +44,28 @@ export default function ServiceDetailPage({
   const [firstWord, ...restWords] = service.title.split(" ");
   const restOfTitle = restWords.join(" ");
 
+  const serviceJsonLd = buildServiceSchema({
+    name: service.title,
+    description: service.description,
+    url: `/services/${service.slug}/`,
+    inLanguage: "en",
+  });
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/services/" },
+    { name: service.title, url: `/services/${service.slug}/` },
+  ]);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <PageHero
         firstWord={firstWord}
         restOfTitle={restOfTitle || undefined}

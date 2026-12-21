@@ -42,6 +42,10 @@ export default function Footer({ locale = "en" }: FooterProps) {
 
   const sitemapLinks = [
     {
+      href: "/gcc",
+      label: isArabic ? "حلول دول الخليج" : "GCC Solutions",
+    },
+    {
       href: "/privacy-policy",
       label: isArabic ? "سياسة الخصوصية" : "Privacy Policy",
     },

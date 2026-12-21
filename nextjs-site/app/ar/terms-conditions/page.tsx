@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "الشروط والأحكام | T-Mat Global",
+  title: "الشروط والأحكام",
   description:
     "الشروط والأحكام المنظمة لاستخدام موقع T-Mat Global والتعاملات الأولية لخدمات DevSecOps.",
   alternates: {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     languages: {
       en: "https://www.t-matglobal.com/terms-conditions/",
       ar: "https://www.t-matglobal.com/ar/terms-conditions/",
+      "x-default": "https://www.t-matglobal.com/terms-conditions/",
     },
   },
 };

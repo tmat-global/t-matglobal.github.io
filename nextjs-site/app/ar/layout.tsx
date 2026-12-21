@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "../globals.css";
+import { buildWebSiteSchema } from "@/lib/schema";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -36,6 +38,18 @@ export const metadata: Metadata = {
     template: "%s | T-Mat Global",
   },
   description: DESCRIPTION,
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION || process.env.NEXT_PUBLIC_BING_VERIFICATION
+    ? {
+        verification: {
+          ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+            ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+            : {}),
+          ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
+            ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } }
+            : {}),
+        },
+      }
+    : {}),
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
@@ -63,6 +77,7 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
   name: "T-Mat Global Technologies Pvt. Ltd.",
   alternateName: "T-Mat Global",
   url: SITE_URL,
@@ -84,6 +99,9 @@ const organizationJsonLd = {
   sameAs: ["https://www.linkedin.com/company/tmatglobal/"],
 };
 
+const webSiteJsonLd = buildWebSiteSchema("ar");
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
 export default function ArabicRootLayout({
   children,
 }: Readonly<{
@@ -94,10 +112,27 @@ export default function ArabicRootLayout({
       <body
         className={`${cairo.variable} ${ibmPlexArabic.variable} font-body antialiased`}
       >
+        {gaId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        ) : null}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(webSiteJsonLd),
           }}
         />
         <Header locale="ar" />

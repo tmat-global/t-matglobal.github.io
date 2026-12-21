@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     languages: {
       en: "https://www.t-matglobal.com/schedule-demo/",
       ar: "https://www.t-matglobal.com/ar/schedule-demo/",
+      "x-default": "https://www.t-matglobal.com/schedule-demo/",
     },
   },
 };

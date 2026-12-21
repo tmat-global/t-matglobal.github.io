@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     languages: {
       en: "https://www.t-matglobal.com/our-work/",
       ar: "https://www.t-matglobal.com/ar/our-work/",
+      "x-default": "https://www.t-matglobal.com/our-work/",
     },
   },
 };

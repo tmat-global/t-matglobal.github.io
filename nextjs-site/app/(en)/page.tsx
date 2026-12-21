@@ -33,4 +33,13 @@ export default function HomePage() {
   );
 }
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = {
+  alternates: {
+    canonical: "https://www.t-matglobal.com/",
+    languages: {
+      en: "https://www.t-matglobal.com/",
+      ar: "https://www.t-matglobal.com/ar/",
+      "x-default": "https://www.t-matglobal.com/",
+    },
+  },
+};

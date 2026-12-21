@@ -4,7 +4,14 @@ import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  alternates: { canonical: "/terms-conditions/" },
+  alternates: {
+    canonical: "https://www.t-matglobal.com/terms-conditions/",
+    languages: {
+      en: "https://www.t-matglobal.com/terms-conditions/",
+      ar: "https://www.t-matglobal.com/ar/terms-conditions/",
+      "x-default": "https://www.t-matglobal.com/terms-conditions/",
+    },
+  },
   description:
     "The terms governing use of the T-Mat Global Technologies website and engagement with our DevSecOps services.",
 };
