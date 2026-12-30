@@ -79,12 +79,20 @@ export default function AboutCompany({
           </p>
         )}
 
-        <Link
-          href={isArabic ? "/ar/about" : "/about"}
-          className="mt-10 block w-full rounded bg-brand-green px-8 py-4 text-center font-heading text-sm font-semibold uppercase tracking-wider text-brand-black transition-colors hover:bg-brand-green-dark sm:inline-block sm:w-auto"
-        >
-          {isArabic ? "اقرأ المزيد" : "Read More"}
-        </Link>
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <Link
+            href={isArabic ? "/ar/about" : "/about"}
+            className="block w-full rounded bg-brand-green px-8 py-4 text-center font-heading text-sm font-semibold uppercase tracking-wider text-brand-black transition-colors hover:bg-brand-green-dark sm:inline-block sm:w-auto"
+          >
+            {isArabic ? "اقرأ المزيد" : "Read More"}
+          </Link>
+          <Link
+            href={isArabic ? "/ar/gcc/" : "/gcc/"}
+            className="block w-full rounded border-2 border-brand-black px-8 py-4 text-center font-heading text-sm font-semibold uppercase tracking-wider text-brand-black transition-colors hover:bg-brand-black hover:text-white sm:inline-block sm:w-auto"
+          >
+            {isArabic ? "حلول دول الخليج" : "GCC Enterprise Solutions"}
+          </Link>
+        </div>
       </ScrollFadeIn>
     </section>
   );

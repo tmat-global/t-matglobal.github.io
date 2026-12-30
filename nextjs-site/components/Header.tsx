@@ -34,7 +34,7 @@ export default function Header({ locale = "en" }: HeaderProps) {
     ? (pathname === "/ar" || pathname === "/ar/" ? "/" : pathname.slice(3))
     : pathname;
   const languageHref = isArabic
-    ? currentPath
+    ? currentPath.startsWith("/blog/") ? "/blog/" : currentPath
     : currentPath === "/" ? "/ar/" : currentPath.startsWith("/blog/") ? "/ar/blog/" : `/ar${currentPath}`;
   const languageLabel = isArabic ? "English" : "العربية";
 

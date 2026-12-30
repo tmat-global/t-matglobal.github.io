@@ -175,6 +175,12 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             >
               24/7 Managed DevSecOps
             </Link>
+            <Link
+              href="/services/product-application-security/"
+              className="rounded-full border border-brand-black/15 px-4 py-2 font-body text-sm font-medium text-brand-black transition-colors hover:border-brand-accent hover:text-brand-accent"
+            >
+              Product &amp; Application Security
+            </Link>
           </div>
         </div>
       </article>

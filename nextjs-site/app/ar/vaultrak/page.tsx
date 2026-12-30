@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
 import TechBackground from "@/components/hero-bg/TechBackground";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 import {
   Workflow,
   ShieldAlert,
@@ -96,8 +97,17 @@ const STEPS = [
 ];
 
 export default function VaultRakPage() {
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "الرئيسية", url: "/ar/" },
+    { name: "VaultRak", url: "/ar/vaultrak/" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="relative flex min-h-[90vh] items-center overflow-hidden bg-brand-black">
         <TechBackground variant="vault" />
 

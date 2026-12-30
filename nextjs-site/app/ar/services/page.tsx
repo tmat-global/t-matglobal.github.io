@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { seoMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import ServicesFullList from "@/components/ServicesFullList";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const TITLE = "خدمات DevOps وأمان السحابة وDevSecOps";
 const DESCRIPTION =
@@ -16,18 +17,20 @@ export const metadata: Metadata = {
     path: "/ar/services/",
     locale: "ar_AE",
   }),
-  alternates: {
-    canonical: "https://www.t-matglobal.com/ar/services/",
-    languages: {
-      en: "https://www.t-matglobal.com/services/",
-      ar: "https://www.t-matglobal.com/ar/services/",
-    },
-  },
 };
 
 export default function ArabicServicesPage() {
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "الرئيسية", url: "/ar/" },
+    { name: "الخدمات", url: "/ar/services/" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <PageHero firstWord="خدماتنا" restOfTitle="المتخصصة" bgVariant="dashboard" />
       <ServicesFullList locale="ar" />
     </>

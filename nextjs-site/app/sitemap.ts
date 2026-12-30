@@ -75,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ];
   });
 
-  const posts = getAllPosts();
+  const posts = getAllPosts("en");
   const blogRoutes = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}/`,
     lastModified: new Date(post.date),
@@ -83,5 +83,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
+  const arabicPosts = getAllPosts("ar");
+  const arabicBlogRoutes = arabicPosts.map((post) => ({
+    url: `${SITE_URL}/ar/blog/${post.slug}/`,
+    lastModified: new Date(post.date),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes, ...arabicBlogRoutes];
 }

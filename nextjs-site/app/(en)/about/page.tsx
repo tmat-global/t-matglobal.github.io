@@ -6,6 +6,7 @@ import PageHero from "@/components/PageHero";
 import AboutTaglineBand from "@/components/AboutTaglineBand";
 import SectionHeading from "@/components/SectionHeading";
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const TITLE =
   "About | Founder-Led DevOps Partner in India";
@@ -33,8 +34,17 @@ const DIFFERENTIATORS = [
 ];
 
 export default function AboutPage() {
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "About Us", url: "/about/" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <PageHero firstWord="ABOUT" restOfTitle="US" bgVariant="team" />
       <AboutTaglineBand />
 

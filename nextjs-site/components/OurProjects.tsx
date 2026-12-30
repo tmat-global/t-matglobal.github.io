@@ -4,17 +4,6 @@ import SectionHeading from "@/components/SectionHeading";
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
 import { projects } from "@/data/projects";
 
-const arabicCaptions: Record<string, string> = {
-  "hotel-ops":
-    "خطوط أنابيب CI/CD وبنية سحابية وعمليات أمان مُدارة على مدار الساعة لمنصة عمليات فندقية متعددة الفروع",
-  healthcare:
-    "تطوير وتسليم آمن متكامل لمنصة إدارة مستشفيات بصفتنا الشريك التقني لتطوير البرمجيات للعميل",
-  erp:
-    "تطوير ونشر وتشغيل مُدار شامل لنظام تخطيط موارد المؤسسات (ERP) الصناعي لعميل دولي",
-  lims:
-    "تصميم وبناء وتسليم آمن لمنصة إدارة معلومات المختبرات الطبية لعميل في قطاع البرمجيات الصحية",
-};
-
 export default function OurProjects({
   locale = "en",
 }: {
@@ -81,9 +70,7 @@ export default function OurProjects({
                   {project.name}
                 </p>
                 <p className="mt-2 font-body text-sm leading-relaxed text-brand-black/70">
-                  {isArabic
-                    ? arabicCaptions[project.slug] ?? project.caption
-                    : project.caption}
+                  {isArabic ? project.arabicCaption : project.caption}
                 </p>
               </div>
             </ScrollFadeIn>

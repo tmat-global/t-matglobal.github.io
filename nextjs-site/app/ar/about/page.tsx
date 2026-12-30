@@ -6,6 +6,7 @@ import PageHero from "@/components/PageHero";
 import AboutTaglineBand from "@/components/AboutTaglineBand";
 import SectionHeading from "@/components/SectionHeading";
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 const TITLE = "من نحن | شريك DevOps وDevSecOps بقيادة مؤسسين من الهند";
 const DESCRIPTION =
@@ -44,8 +45,17 @@ const DIFFERENTIATORS = [
 ];
 
 export default function ArabicAboutPage() {
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "الرئيسية", url: "/ar/" },
+    { name: "من نحن", url: "/ar/about/" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <PageHero firstWord="من" restOfTitle="نحن" bgVariant="team" />
       <AboutTaglineBand locale="ar" />
 

@@ -1,3 +1,5 @@
+import type { FaqItem } from "@/lib/schema";
+
 export type ServiceIllustration =
   | "collaboration"
   | "consulting"
@@ -13,6 +15,8 @@ export interface Service {
   whatsIncluded: string[];
   whoThisIsFor: string;
   illustration: ServiceIllustration;
+  image?: string;
+  faqs?: FaqItem[];
 }
 
 export const services: Service[] = [
@@ -63,6 +67,28 @@ export const services: Service[] = [
     ],
     whoThisIsFor:
       "Engineering and security leaders at mid-to-large enterprises who need to move from reactive, end-of-cycle security reviews to continuous, pipeline-embedded security, without slowing down release velocity or rebuilding their toolchain from scratch.",
+    faqs: [
+      {
+        question: "How does T-Mat Global structure a DevSecOps consulting engagement?",
+        answer:
+          "We begin with a maturity assessment of your software delivery lifecycle, CI/CD pipelines, and cloud controls, then deliver a prioritized architecture and implementation roadmap before working alongside your engineering team to roll out automated security gates.",
+      },
+      {
+        question: "Can you integrate DevSecOps into our existing CI/CD tools without disrupting releases?",
+        answer:
+          "Yes. We embed policy-as-code, secret scanning, SAST/DAST, and dependency checks directly into GitHub Actions, GitLab CI, Jenkins, or Azure DevOps with phased enforcement so teams adopt controls without blocking delivery.",
+      },
+      {
+        question: "How do you measure progress during a DevSecOps transformation?",
+        answer:
+          "We establish clear engineering KPIs and security metrics—such as mean time to remediation, pipeline gate coverage, and vulnerability backlog reduction—so leadership can track security debt alongside release velocity.",
+      },
+      {
+        question: "Who works with our internal engineering and security teams?",
+        answer:
+          "Our dedicated DevSecOps engineers collaborate directly with your platform, DevOps, and security stakeholders across India, UAE, UK, and US working hours.",
+      },
+    ],
   },
   {
     slug: "cicd-pipeline-security",
@@ -87,6 +113,28 @@ export const services: Service[] = [
     ],
     whoThisIsFor:
       "Platform and DevOps teams running GitHub Actions, GitLab CI, Jenkins, or Azure DevOps who need enforceable, automated security gates in place of manual sign-offs and tribal-knowledge permissions.",
+    faqs: [
+      {
+        question: "Which CI/CD platforms does T-Mat Global secure?",
+        answer:
+          "We harden build and release pipelines across GitHub Actions, GitLab CI, Jenkins, and Azure DevOps, adapting security controls to your existing branching and deployment workflows.",
+      },
+      {
+        question: "What security checks are automated inside the CI/CD pipeline?",
+        answer:
+          "We implement automated secret scanning, SAST, DAST, container and dependency scanning, branch protection rules, least-privilege runner permissions, and signed build artifacts with SBOM generation.",
+      },
+      {
+        question: "How do you prevent security gates from causing high false-positive friction?",
+        answer:
+          "We tune scanner policies and severity thresholds around exploitable risks and your project context, pairing automated pull-request feedback with clear remediation guidance for developers.",
+      },
+      {
+        question: "Do you support ongoing pipeline maintenance after initial hardening?",
+        answer:
+          "Yes. We provide continuous pipeline security monitoring, rule tuning, and toolchain updates either as part of an implementation handover or ongoing managed DevSecOps support.",
+      },
+    ],
   },
   {
     slug: "cloud-security",
@@ -111,6 +159,28 @@ export const services: Service[] = [
     ],
     whoThisIsFor:
       "Enterprises running production workloads on AWS, Azure, or GCP that need an independent security review and ongoing posture management, not just a point-in-time compliance audit.",
+    faqs: [
+      {
+        question: "Which cloud providers are covered by your cloud security service?",
+        answer:
+          "We secure production and multi-account environments across Amazon Web Services (AWS), Microsoft Azure, and Google Cloud Platform (GCP).",
+      },
+      {
+        question: "What does a cloud architecture and configuration review include?",
+        answer:
+          "We evaluate your accounts against CIS Benchmarks, review IAM roles and least-privilege access governance, inspect VPC and network segmentation, and identify misconfigurations across storage, compute, and logging.",
+      },
+      {
+        question: "How do you prevent cloud misconfigurations from recurring?",
+        answer:
+          "We deploy preventive guardrails—such as AWS Service Control Policies (SCPs), Azure Policy, or GCP Organization Policies—alongside continuous Cloud Security Posture Management (CSPM) and Infrastructure-as-Code policy checks.",
+      },
+      {
+        question: "Do you assist with remediating findings or only provide a report?",
+        answer:
+          "We work hands-on with your platform and infrastructure teams to remediate IAM, network, and configuration gaps and configure incident-ready logging and alerting.",
+      },
+    ],
   },
   {
     slug: "container-kubernetes-security",
@@ -231,5 +301,73 @@ export const services: Service[] = [
     ],
     whoThisIsFor:
       "Enterprises that need continuous DevSecOps coverage across time zones without building and staffing an internal 24/7 team from scratch.",
+    faqs: [
+      {
+        question: "What is covered under T-Mat Global's 24/7 Managed DevSecOps service?",
+        answer:
+          "Our managed service covers continuous monitoring of CI/CD pipelines, cloud infrastructure, and security alerts, along with incident response runbooks, on-call escalation, ongoing toolchain maintenance, and monthly posture reporting.",
+      },
+      {
+        question: "How does your delivery team cover UAE, GCC, UK, and US time zones?",
+        answer:
+          "Our engineering team operates from India on shift schedules structured around US, UAE, and UK business hours so experienced engineers maintain continuous context over your production environment.",
+      },
+      {
+        question: "How do you integrate with our existing incident management and engineering tools?",
+        answer:
+          "We align with your existing alerting, ticketing, and observability stack—such as Prometheus, Grafana, VaultRak, Jira, or Slack—using defined escalation paths and clear runbooks.",
+      },
+      {
+        question: "What visibility do leadership and engineering teams receive each month?",
+        answer:
+          "We deliver monthly reports summarizing pipeline reliability, security alert trends, vulnerability remediation progress, and cloud posture improvements.",
+      },
+    ],
+  },
+  {
+    slug: "product-application-security",
+    illustration: "security-network",
+    image: "/services/vulnerability-management.jpg",
+    title: "Product & Application Security",
+    seoTitle: "Product Security & Application Security Services",
+    description:
+      "Secure SDLC, threat modeling, SAST/DAST integration, API security, and secure code review to protect SaaS products and enterprise applications before release.",
+    expandedDescription: [
+      "Modern SaaS products and enterprise applications ship through APIs, microservices, and rapid release cycles. Relying on a once-a-year penetration test leaves new features, API endpoints, and third-party dependencies exposed between audits.",
+      "T-Mat Global embeds product and application security directly into your engineering workflow. We conduct architecture threat modeling, secure code reviews, API security assessments, and automated SAST, DAST, and Software Composition Analysis (SCA) integrated into your CI/CD pipelines.",
+      "Our engineers work alongside your product and development teams to prioritize exploitable application risks and remediate issues before code reaches production—helping enterprises in India, the UAE, Saudi Arabia, and global markets ship resilient software with confidence.",
+    ],
+    whatsIncluded: [
+      "Secure SDLC design and developer security guardrails",
+      "Application architecture threat modeling for critical features and APIs",
+      "Automated SAST, DAST, and Software Composition Analysis (SCA) in CI/CD",
+      "API security reviews covering authentication, authorization, and data exposure",
+      "Manual secure code review for high-risk application modules",
+      "Risk-prioritized remediation guidance and engineering re-testing",
+    ],
+    whoThisIsFor:
+      "SaaS companies, fintechs, and enterprise engineering teams that want continuous application and API security built into every release rather than relying solely on periodic audits.",
+    faqs: [
+      {
+        question: "How is Product & Application Security different from a one-time penetration test?",
+        answer:
+          "A point-in-time audit only captures a snapshot before or after launch. Our Product & Application Security service embeds threat modeling, SAST/DAST/SCA automation, API reviews, and secure code checks into every release cycle.",
+      },
+      {
+        question: "What API and application risks do you assess?",
+        answer:
+          "We review authentication, authorization, broken object-level access controls, input validation, secrets handling, and third-party open-source dependencies across web applications, microservices, and APIs.",
+      },
+      {
+        question: "Do your engineers help developers fix the vulnerabilities found?",
+        answer:
+          "Yes. We prioritize findings by exploitability and business impact, provide actionable remediation guidance tailored to your codebase, and perform re-testing before production deployment.",
+      },
+      {
+        question: "Can this service integrate with our existing repositories and CI/CD pipelines?",
+        answer:
+          "Yes. Automated SAST, DAST, and dependency checks are integrated directly into pull requests and build pipelines so developers receive immediate feedback within their normal workflow.",
+      },
+    ],
   },
 ];

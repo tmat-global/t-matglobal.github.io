@@ -1,12 +1,17 @@
 import ScrollFadeIn from "@/components/illustrations/ScrollFadeIn";
 
-const YOUTUBE_VIDEO_ID = "REPLACE_WITH_VIDEO_ID";
+const YOUTUBE_VIDEO_ID = process.env.NEXT_PUBLIC_YOUTUBE_VIDEO_ID ?? "";
+const YOUTUBE_CHANNEL_URL = process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_URL ?? "";
 
 export default function BusinessVideo({
   locale = "en",
 }: {
   locale?: "en" | "ar";
 }) {
+  if (!YOUTUBE_VIDEO_ID) {
+    return null;
+  }
+
   const isArabic = locale === "ar";
 
   return (
@@ -32,18 +37,24 @@ export default function BusinessVideo({
           </div>
         </div>
 
-        <p className="mt-8 font-body text-base text-brand-black/70">
-          {isArabic
-            ? "لمشاهدة المزيد من الفيديوهات، يمكنكم زيارة قناتنا على يوتيوب"
-            : "For more videos you can check out our YouTube channel"}
-        </p>
+        {YOUTUBE_CHANNEL_URL ? (
+          <>
+            <p className="mt-8 font-body text-base text-brand-black/70">
+              {isArabic
+                ? "لمشاهدة المزيد من الفيديوهات، يمكنكم زيارة قناتنا على يوتيوب"
+                : "For more videos you can check out our YouTube channel"}
+            </p>
 
-        <a
-          href="#"
-          className="mt-4 block w-full rounded bg-brand-green px-8 py-4 text-center font-heading text-sm font-semibold uppercase tracking-wider text-brand-black transition-colors hover:bg-brand-green-dark sm:inline-block sm:w-auto"
-        >
-          {isArabic ? "عرض المزيد" : "View More"}
-        </a>
+            <a
+              href={YOUTUBE_CHANNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 block w-full rounded bg-brand-green px-8 py-4 text-center font-heading text-sm font-semibold uppercase tracking-wider text-brand-black transition-colors hover:bg-brand-green-dark sm:inline-block sm:w-auto"
+            >
+              {isArabic ? "عرض المزيد" : "View More"}
+            </a>
+          </>
+        ) : null}
       </ScrollFadeIn>
     </section>
   );

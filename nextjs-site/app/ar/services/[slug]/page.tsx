@@ -9,7 +9,7 @@ import { arabicServices } from "@/data/services.ar";
 import { arabicIncluded } from "@/data/services-included.ar";
 import { arabicServiceDetails } from "@/data/services-detail.ar";
 import { seoMeta } from "@/lib/seo";
-import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from "@/lib/schema";
 
 interface ServiceDetailPageProps {
   params: { slug: string };
@@ -72,6 +72,7 @@ export default function ArabicServiceDetailPage({
     { name: "الخدمات", url: "/ar/services/" },
     { name: translation.title, url: `/ar/services/${service.slug}/` },
   ]);
+  const faqJsonLd = detail.faqs?.length ? buildFaqSchema(detail.faqs) : null;
 
   return (
     <>
@@ -83,6 +84,12 @@ export default function ArabicServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
       <PageHero
         firstWord={translation.title}
         bgVariant="vault"
@@ -103,7 +110,7 @@ export default function ArabicServiceDetailPage({
 
           <div className="mx-auto w-full overflow-hidden rounded-2xl shadow-lg">
             <Image
-              src={`/services/${service.slug}.jpg`}
+              src={service.image ?? `/services/${service.slug}.jpg`}
               alt={translation.title}
               width={800}
               height={533}
@@ -148,6 +155,34 @@ export default function ArabicServiceDetailPage({
           </p>
         </div>
       </section>
+
+      {detail.faqs?.length ? (
+        <section className="bg-brand-grey py-20">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              segments={[
+                { text: "الأسئلة", color: "black" },
+                { text: "الشائعة", color: "green" },
+              ]}
+            />
+            <div className="mt-8 space-y-6">
+              {detail.faqs.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="rounded-lg border border-black/5 bg-white p-6 shadow-sm"
+                >
+                  <h3 className="font-heading text-lg font-bold tracking-tight text-brand-black">
+                    {faq.question}
+                  </h3>
+                  <p className="mt-3 font-body text-base leading-relaxed text-brand-black/80">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="bg-brand-green py-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">

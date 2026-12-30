@@ -7,6 +7,11 @@ export interface BreadcrumbItem {
   url: string;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export function buildWebSiteSchema(inLanguage: "en" | "ar") {
   return {
     "@context": "https://schema.org",
@@ -81,5 +86,20 @@ export function buildContactPageSchema({
     mainEntity: {
       "@id": ORG_ID,
     },
+  };
+}
+
+export function buildFaqSchema(faqs: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
   };
 }

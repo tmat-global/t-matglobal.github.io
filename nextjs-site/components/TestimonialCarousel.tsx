@@ -55,23 +55,27 @@ export default function TestimonialCarousel({
           </div>
 
           <ScrollFadeIn delayMs={120} className="relative w-full max-w-2xl">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label={isArabic ? "التوصية السابقة" : "Previous testimonial"}
-              className="absolute start-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-start-4 sm:-translate-x-1/2 rtl:sm:translate-x-1/2"
-            >
-              <ChevronLeft className="h-6 w-6 rtl:rotate-180" />
-            </button>
+            {testimonials.length > 1 ? (
+              <>
+                <button
+                  type="button"
+                  onClick={prev}
+                  aria-label={isArabic ? "التوصية السابقة" : "Previous testimonial"}
+                  className="absolute start-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-start-4 sm:-translate-x-1/2 rtl:sm:translate-x-1/2"
+                >
+                  <ChevronLeft className="h-6 w-6 rtl:rotate-180" />
+                </button>
 
-            <button
-              type="button"
-              onClick={next}
-              aria-label={isArabic ? "التوصية التالية" : "Next testimonial"}
-              className="absolute end-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-end-4 sm:translate-x-1/2 rtl:sm:-translate-x-1/2"
-            >
-              <ChevronRight className="h-6 w-6 rtl:rotate-180" />
-            </button>
+                <button
+                  type="button"
+                  onClick={next}
+                  aria-label={isArabic ? "التوصية التالية" : "Next testimonial"}
+                  className="absolute end-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-accent shadow-lg transition-transform hover:scale-105 sm:-end-4 sm:translate-x-1/2 rtl:sm:-translate-x-1/2"
+                >
+                  <ChevronRight className="h-6 w-6 rtl:rotate-180" />
+                </button>
+              </>
+            ) : null}
 
             <div className="relative overflow-hidden rounded-lg bg-white px-8 py-14 text-center shadow-xl sm:px-16">
               <Quote
@@ -88,7 +92,11 @@ export default function TestimonialCarousel({
                   <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-white shadow-md ring-1 ring-brand-black/10">
                     <Image
                       src={testimonial.logo}
-                      alt={testimonial.logoAlt ?? ""}
+                      alt={
+                        isArabic
+                          ? (testimonial.arabicLogoAlt ?? testimonial.logoAlt ?? "")
+                          : (testimonial.logoAlt ?? "")
+                      }
                       width={96}
                       height={96}
                       className="h-full w-full object-contain p-1"
@@ -101,37 +109,41 @@ export default function TestimonialCarousel({
                 )}
 
                 <p className="mt-5 font-heading text-lg font-bold text-brand-black">
-                  {testimonial.name}
+                  {isArabic ? (testimonial.arabicName ?? testimonial.name) : testimonial.name}
                 </p>
                 <p className="mt-1 font-heading text-xs font-semibold uppercase tracking-wider text-brand-black/50">
-                  {testimonial.role}
+                  {isArabic ? (testimonial.arabicRole ?? testimonial.role) : testimonial.role}
                 </p>
 
                 <p className="mt-6 max-w-md font-body text-base italic leading-relaxed text-brand-black/60">
-                  &ldquo;{testimonial.quote}&rdquo;
+                  &ldquo;
+                  {isArabic ? (testimonial.arabicQuote ?? testimonial.quote) : testimonial.quote}
+                  &rdquo;
                 </p>
               </div>
             </div>
           </ScrollFadeIn>
         </div>
 
-        <div className="mt-8 flex items-center justify-center gap-3">
-          {testimonials.map((item, dotIndex) => (
-            <button
-              key={item.name}
-              type="button"
-              onClick={() => setIndex(dotIndex)}
-              aria-label={
-                isArabic
-                  ? `عرض توصية ${item.name}`
-                  : `Show testimonial from ${item.name}`
-              }
-              className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                dotIndex === index ? "bg-brand-green" : "bg-white/40"
-              }`}
-            />
-          ))}
-        </div>
+        {testimonials.length > 1 ? (
+          <div className="mt-8 flex items-center justify-center gap-3">
+            {testimonials.map((item, dotIndex) => (
+              <button
+                key={item.name}
+                type="button"
+                onClick={() => setIndex(dotIndex)}
+                aria-label={
+                  isArabic
+                    ? `عرض توصية ${item.arabicName ?? item.name}`
+                    : `Show testimonial from ${item.name}`
+                }
+                className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                  dotIndex === index ? "bg-brand-green" : "bg-white/40"
+                }`}
+              />
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

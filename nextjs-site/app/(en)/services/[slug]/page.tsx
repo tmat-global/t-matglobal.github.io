@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import { services } from "@/data/services";
 import Image from "next/image";
-import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from "@/lib/schema";
 
 interface ServiceDetailPageProps {
   params: { slug: string };
@@ -55,6 +55,7 @@ export default function ServiceDetailPage({
     { name: "Services", url: "/services/" },
     { name: service.title, url: `/services/${service.slug}/` },
   ]);
+  const faqJsonLd = service.faqs?.length ? buildFaqSchema(service.faqs) : null;
 
   return (
     <>
@@ -66,6 +67,12 @@ export default function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
       <PageHero
         firstWord={firstWord}
         restOfTitle={restOfTitle || undefined}
@@ -86,7 +93,7 @@ export default function ServiceDetailPage({
           </div>
           <div className="mx-auto w-full overflow-hidden rounded-2xl shadow-lg">
             <Image
-              src={`/services/${service.slug}.jpg`}
+              src={service.image ?? `/services/${service.slug}.jpg`}
               alt={service.title}
               width={800}
               height={533}
@@ -131,6 +138,34 @@ export default function ServiceDetailPage({
           </p>
         </div>
       </section>
+
+      {service.faqs?.length ? (
+        <section className="bg-brand-grey py-20">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              segments={[
+                { text: "FREQUENTLY ASKED", color: "black" },
+                { text: "QUESTIONS", color: "green" },
+              ]}
+            />
+            <div className="mt-8 space-y-6">
+              {service.faqs.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="rounded-lg border border-black/5 bg-white p-6 shadow-sm"
+                >
+                  <h3 className="font-heading text-lg font-bold tracking-tight text-brand-black">
+                    {faq.question}
+                  </h3>
+                  <p className="mt-3 font-body text-base leading-relaxed text-brand-black/80">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="bg-brand-green py-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
